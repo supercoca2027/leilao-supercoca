@@ -660,7 +660,7 @@ class Component extends DCLogic {
     V.mainW=r.phase==='leilao'?'1240px':'720px';
     Object.assign(V,{isHost,notHost:!isHost,vLobby:r.phase==='lobby',vAuction:r.phase==='leilao',vForm:r.phase==='formacao',vCamp:r.phase==='camp'||r.phase==='fim'});
     V.share=()=>this.share();V.shareLbl=S.shared?'Link copiado!':'Convidar a galera';
-    V.addBot=()=>this.addBot();V.quickDraft=()=>this.quickDraft();V.canQuick=isHost&&N>=2;V.canBot=isHost&&N<8;
+    V.addBot=()=>this.addBot();V.quickDraft=()=>this.quickDraft();V.canQuick=false;V.canBot=false;
     V.lobbyPlayers=ids.map(id=>({...tm(id),tag:id===r.host?'Anfitrião':P[id].bot?'Bot':'',me:id===me?'(você)':''}));
     V.lobbyCount=N+' de 8';V.crests=PAL.map((c,i)=>{const by=ids.find(id=>P[id].color===i),on=by===me,tk=!!by&&!on;return {img:CR(i),name:c[0],bd:on?'#C8102E':'#E3E0DA',bw:on?'3px':'1px',op:tk?'0.3':'1',dis:tk,sub:tk?P[by].name:on?'Seu escudo':'',go:()=>this.pickCrest(i)};});const cs=N>=2;V.cantStart=!cs;V.startBg=cs?RED:'#E3E0DA';V.startFg=cs?WHITE:'#8A867E';V.startLbl=cs?'Começar leilão':'Precisa de 2 técnicos';V.startAuction=()=>this.startAuction();
     if(r.phase==='leilao'&&r.lot){const L=r.lot,rem=Math.max(0,L.ends-S.t),n=L.n,gk=isGK(n);
