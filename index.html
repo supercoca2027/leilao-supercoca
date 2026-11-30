@@ -22,13 +22,13 @@ button:disabled{cursor:default}
 </helmet>
 <div style="min-height:100vh;display:flex;flex-direction:column">
   <header style="background:#111;color:#fff;border-bottom:5px solid #C8102E">
-    <div style="max-width:720px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div style="max-width:{{ mainW }};margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px">
       <span style="display:flex;align-items:baseline;gap:8px;font-family:'Barlow Condensed';font-weight:800;font-size:24px;letter-spacing:0.02em;text-transform:uppercase"><span>Leilão</span><span style="color:#F2C94C">SuperCoca</span></span>
       <sc-if value="{{ inRoom }}" hint-placeholder-val="{{ false }}"><span style="padding:4px 10px;border:1px solid rgba(255,255,255,0.35);border-radius:2px;font-family:'Barlow Condensed';font-weight:700;font-size:17px;letter-spacing:0.12em">{{ codeTxt }}</span></sc-if>
     </div>
   </header>
 
-  <main style="flex:1;width:100%;max-width:720px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px">
+  <main style="flex:1;width:100%;max-width:{{ mainW }};margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:18px">
 
     <sc-if value="{{ vHome }}" hint-placeholder-val="{{ true }}">
       <section style="display:flex;flex-direction:column;gap:10px;padding-top:12px">
@@ -58,67 +58,115 @@ button:disabled{cursor:default}
         <div style="display:flex;justify-content:space-between;padding:12px 16px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.1em;text-transform:uppercase"><span>Técnicos</span><span>{{ lobbyCount }}</span></div>
         <sc-for list="{{ lobbyPlayers }}" as="p" hint-placeholder-count="3">
           <div style="display:flex;align-items:center;gap:12px;padding:0 16px;min-height:52px;border-top:1px solid #EFEDE8">
-            <span style="width:16px;height:16px;flex-shrink:0;border:2px solid #111;background:{{ p.color }}"></span>
+            <span style="width:36px;height:36px;flex-shrink:0;display:inline-block;background-image:url({{ p.crest }});background-size:contain;background-repeat:no-repeat;background-position:center"></span>
             <span style="font-weight:600;font-size:16px">{{ p.name }}</span>
             <span style="font-size:13px;color:#6B6862">{{ p.me }}</span>
             <span style="margin-left:auto;font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:#9C7A12">{{ p.tag }}</span>
           </div>
         </sc-for>
       </section>
+      <section style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;padding:14px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'Barlow Condensed';font-weight:800;font-size:20px;text-transform:uppercase">Escolha seu escudo</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px">
+          <sc-for list="{{ crests }}" as="c" hint-placeholder-count="10">
+            <button onClick="{{ c.go }}" disabled="{{ c.dis }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:{{ c.bw }} solid {{ c.bd }};border-radius:4px;background:#fff;opacity:{{ c.op }};cursor:pointer;font:inherit;color:#111">
+              <span style="width:64px;height:64px;display:inline-block;background-image:url({{ c.img }});background-size:contain;background-repeat:no-repeat;background-position:center"></span>
+              <span style="font-size:12px;font-weight:700;line-height:1.15;text-align:center">{{ c.name }}</span>
+              <span style="font-size:11px;font-weight:600;color:#C8102E;min-height:13px">{{ c.sub }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
       <sc-if value="{{ isHost }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ canBot }}" hint-placeholder-val="{{ false }}"><button onClick="{{ addBot }}" style="width:100%;min-height:48px;margin-bottom:8px;border:1.5px dashed #111;border-radius:2px;background:transparent;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:18px;text-transform:uppercase;cursor:pointer">+ Adicionar bot (teste)</button></sc-if>
+        <sc-if value="{{ canQuick }}" hint-placeholder-val="{{ false }}"><button onClick="{{ quickDraft }}" style="width:100%;min-height:48px;margin-bottom:8px;border:1.5px dashed #111;border-radius:2px;background:transparent;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:18px;text-transform:uppercase;cursor:pointer">Pular leilão · times aleatórios (teste)</button></sc-if>
         <button onClick="{{ startAuction }}" disabled="{{ cantStart }}" style="min-height:56px;border:none;border-radius:2px;background:{{ startBg }};color:{{ startFg }};font-family:'Barlow Condensed';font-weight:800;font-size:22px;text-transform:uppercase;cursor:pointer">{{ startLbl }}</button>
       </sc-if>
       <sc-if value="{{ notHost }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;color:#6B6862;text-align:center">Aguardando o anfitrião começar o leilão…</p></sc-if>
     </sc-if>
 
     <sc-if value="{{ vAuction }}" hint-placeholder-val="{{ false }}">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6862">{{ progress }}</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.06em;text-transform:uppercase;color:#6B6862">Ordem aleatória</span></div>
-      <section style="background:#111;color:#fff;border-radius:2px;overflow:hidden;display:flex;flex-direction:column">
-        <div style="padding:20px 18px 16px;display:flex;flex-direction:column;gap:10px">
-          <span style="align-self:flex-start;padding:3px 9px;border-radius:2px;background:#F2C94C;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:0.1em;text-transform:uppercase">{{ lotTag }}</span>
-          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(48px,13vw,80px);line-height:0.9;text-transform:uppercase">{{ lotName }}</span>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <sc-for list="{{ lotRatings }}" as="x" hint-placeholder-count="3"><span style="display:flex;align-items:baseline;gap:6px;padding:6px 10px;border:1px solid rgba(255,255,255,0.25);border-radius:2px"><span style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:rgba(255,255,255,0.7)">{{ x.l }}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px">{{ x.v }}</span></span></sc-for>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+        <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:12px">
+          <span style="font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6862">{{ progress }}</span>
+          <section style="background:#111;color:#fff;border-radius:4px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center">
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                <span style="align-self:flex-start;padding:3px 9px;border-radius:2px;background:#F2C94C;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{ lotTag }}</span>
+                <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,11vw,64px);line-height:0.9;text-transform:uppercase">{{ lotName }}</span>
+              </div>
+              <span style="width:76px;height:76px;border-radius:50%;border:5px solid {{ timerC }};display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1">{{ timerTxt }}</span><span style="font-size:10px;font-weight:600;color:rgba(255,255,255,0.7)">segundos</span></span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.12)"><div style="height:100%;width:{{ timerW }};background:{{ timerC }};transition:width 0.25s linear"></div></div>
+            <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1A1A1A;min-height:76px">
+              <sc-if value="{{ hasBid }}" hint-placeholder-val="{{ false }}">
+                <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65)">Maior lance</span><span style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px"><span style="width:14px;height:14px;border:2px solid #fff;background:{{ bidColor }}"></span>{{ bidBy }}</span></span>
+                <span style="font-family:'Barlow Condensed';font-weight:800;font-size:46px;line-height:1;color:#F2C94C">{{ bidVal }}</span>
+              </sc-if>
+              <sc-if value="{{ noBid }}" hint-placeholder-val="{{ true }}"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65)">Lance inicial</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">1</span></span></sc-if>
+            </div>
+          </section>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ bids }}" as="b" hint-placeholder-count="4">
+              <button onClick="{{ b.go }}" disabled="{{ b.dis }}" style="min-height:60px;border:none;border-radius:2px;background:{{ b.bg }};color:{{ b.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px;line-height:1">{{ b.lbl }}</span><span style="font-size:12px;font-weight:600;opacity:0.85">{{ b.amt }}</span></button>
+            </sc-for>
           </div>
-        </div>
-        <div style="height:8px;background:rgba(255,255,255,0.12)"><div style="height:100%;width:{{ timerW }};background:{{ timerC }};transition:width 0.25s linear"></div></div>
-        <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1A1A1A">
-          <sc-if value="{{ hasBid }}" hint-placeholder-val="{{ false }}">
-            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65)">Maior lance</span><span style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px"><span style="width:14px;height:14px;border:2px solid #fff;background:{{ bidColor }}"></span>{{ bidBy }}</span></span>
-            <span style="font-family:'Barlow Condensed';font-weight:800;font-size:46px;line-height:1;color:#F2C94C">{{ bidVal }}</span>
+          <sc-if value="{{ canPass }}" hint-placeholder-val="{{ false }}"><button onClick="{{ passFn }}" style="min-height:50px;border:1.5px solid #111;border-radius:2px;background:#fff;color:#111;font-family:'Barlow Condensed';font-weight:800;font-size:19px;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer">Passar</button></sc-if>
+          <sc-if value="{{ hasPassInfo }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:600;color:#6B6862;text-align:center">{{ passInfo }}</span></sc-if>
+          <div style="display:flex;flex-direction:column;gap:4px;font-size:14px;color:#4A4741">
+            <span>{{ myMax }}</span>
+            <sc-if value="{{ hasWhy }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;color:#C8102E">{{ why }}</span></sc-if>
+          </div>
+          <sc-if value="{{ hasLog }}" hint-placeholder-val="{{ false }}">
+            <section style="display:flex;flex-direction:column;background:#fff;border:1px solid #E3E0DA;border-radius:2px">
+              <span style="padding:10px 14px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862">Últimas vendas</span>
+              <sc-for list="{{ log }}" as="x" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:10px;padding:0 14px;min-height:40px;border-top:1px solid #EFEDE8;font-size:14px"><span style="width:10px;height:10px;flex-shrink:0;border:1.5px solid #111;background:{{ x.color }}"></span><span style="font-weight:600">{{ x.txt }}</span><span style="margin-left:auto;font-family:'Barlow Condensed';font-weight:700;font-size:16px">{{ x.v }}</span></div>
+              </sc-for>
+            </section>
           </sc-if>
-          <sc-if value="{{ noBid }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;color:rgba(255,255,255,0.7)">Sem lances ainda</span></sc-if>
-          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;color:#fff;min-width:44px;text-align:right">{{ timerTxt }}</span>
         </div>
-      </section>
-      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
-        <sc-for list="{{ bids }}" as="b" hint-placeholder-count="4">
-          <button onClick="{{ b.go }}" disabled="{{ b.dis }}" style="min-height:64px;border:none;border-radius:2px;background:{{ b.bg }};color:{{ b.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px;line-height:1">{{ b.lbl }}</span><span style="font-size:12px;font-weight:600;opacity:0.85">{{ b.amt }}</span></button>
-        </sc-for>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:#fff;border:1px solid #E3E0DA;border-left:none;border-radius:2px">
-        <span style="font-weight:700;font-size:15px">{{ myLine }}</span>
-        <span style="font-size:14px;color:#6B6862">{{ myMax }}</span>
-        <sc-if value="{{ hasWhy }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:600;color:#C8102E">{{ why }}</span></sc-if>
-      </div>
-      <sc-if value="{{ hasLog }}" hint-placeholder-val="{{ false }}">
-        <section style="display:flex;flex-direction:column;background:#fff;border:1px solid #E3E0DA;border-radius:2px">
-          <span style="padding:10px 14px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B6862">Últimas vendas</span>
-          <sc-for list="{{ log }}" as="x" hint-placeholder-count="3">
-            <div style="display:flex;align-items:center;gap:10px;padding:0 14px;min-height:42px;border-top:1px solid #EFEDE8;font-size:15px"><span style="width:10px;height:10px;flex-shrink:0;border:1.5px solid #111;background:{{ x.color }}"></span><span style="font-weight:600">{{ x.txt }}</span><span style="margin-left:auto;font-family:'Barlow Condensed';font-weight:700;font-size:17px">{{ x.v }}</span></div>
-          </sc-for>
-        </section>
-      </sc-if>
-      <section style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px">
-        <sc-for list="{{ auctionTeams }}" as="t" hint-placeholder-count="4">
-          <div style="background:#fff;border:1.5px solid {{ t.bd }};border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;flex-shrink:0;border:2px solid #111;background:{{ t.color }}"></span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase">{{ t.name }}</span><span style="margin-left:auto;font-size:14px;font-weight:600;color:#6B6862">{{ t.cnt }}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:20px;color:#9C7A12">{{ t.coins }}</span></div>
-            <sc-if value="{{ t.hasSq }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;flex-wrap:wrap;gap:5px"><sc-for list="{{ t.sq }}" as="x" hint-placeholder-count="3"><span style="display:flex;align-items:baseline;gap:5px;padding:3px 8px;background:#F5F4F1;border-radius:2px;font-size:13px;font-weight:600">{{ x.n }}<span style="font-size:11px;color:#8A867E">{{ x.price }}</span></span></sc-for></div>
-            </sc-if>
+
+        <section style="flex:1 1 320px;min-width:0;background:#111;color:#fff;border-radius:4px;border-top:5px solid {{ myColor }};padding:14px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;flex-shrink:0;display:inline-block;background-image:url({{ myCrest }});background-size:contain;background-repeat:no-repeat;background-position:center"></span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;text-transform:uppercase">{{ myName }}</span><span style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6)">você</span><span style="margin-left:auto;font-family:'Barlow Condensed';font-weight:800;font-size:26px;color:#F2C94C">{{ myCoins }}</span></div>
+          <span style="font-size:13px;color:rgba(255,255,255,0.7)">{{ mySlotsTxt }}</span>
+          <sc-if value="{{ hasPend }}" hint-placeholder-val="{{ false }}"><div style="padding:10px 12px;background:#F2C94C;color:#111;border-radius:2px;font-weight:700;font-size:15px">{{ pendTxt }}</div></sc-if>
+          <div style="position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:3/4;border:3px solid rgba(255,255,255,0.8);border-radius:6px;overflow:hidden;background:repeating-linear-gradient(0deg,#2F8A4E 0 10%,#2A7C46 10% 20%);display:flex;flex-direction:column;justify-content:space-around;padding:12px 6px">
+            <div style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,0.45)"></div><div style="position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,0.45);border-radius:50%"></div><div style="position:absolute;left:24%;right:24%;top:0;height:12%;border:2px solid rgba(255,255,255,0.5);border-top:none;border-radius:0 0 40% 40%"></div><div style="position:absolute;left:24%;right:24%;bottom:0;height:12%;border:2px solid rgba(255,255,255,0.5);border-bottom:none;border-radius:40% 40% 0 0"></div>
+            <sc-for list="{{ myLines }}" as="ln" hint-placeholder-count="4">
+              <div style="position:relative;display:flex;justify-content:space-around;gap:4px">
+                <sc-for list="{{ ln.slots }}" as="sl" hint-placeholder-count="2">
+                  <button onClick="{{ sl.go }}" disabled="{{ sl.off }}" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:none;background:transparent;cursor:{{ sl.cur }};min-width:0;max-width:84px">
+                    <span style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:{{ sl.bd }};background:{{ sl.bg }};box-shadow:{{ sl.sh }};font-family:'Barlow Condensed';font-weight:700;font-size:14px;color:{{ sl.fg }}">{{ sl.l }}</span>
+                    <span style="font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:84px;min-height:15px">{{ sl.n }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-for>
           </div>
-        </sc-for>
-      </section>
+          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.6)">Formação</span>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+              <sc-for list="{{ forms }}" as="fm" hint-placeholder-count="6"><button onClick="{{ fm.go }}" disabled="{{ fm.off }}" style="min-height:42px;border:1px solid {{ fm.bd }};border-radius:2px;background:{{ fm.bg }};color:{{ fm.fg }};opacity:{{ fm.op }};font-family:'Barlow Condensed';font-weight:700;font-size:18px;cursor:pointer">{{ fm.f }}</button></sc-for>
+            </div>
+          </div>
+        </section>
+
+        <div style="flex:1 1 320px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px">
+          <sc-for list="{{ others }}" as="o" hint-placeholder-count="6">
+            <div style="background:#1A1A1A;color:#fff;border-radius:4px;border:2px solid {{ o.bd }};overflow:hidden;display:flex;flex-direction:column">
+              <div style="display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:3px solid {{ o.color }}"><span style="width:22px;height:22px;flex-shrink:0;display:inline-block;background-image:url({{ o.crest }});background-size:contain;background-repeat:no-repeat;background-position:center"></span><span style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ o.name }}</span><span style="margin-left:auto;font-family:'Barlow Condensed';font-weight:800;font-size:17px;color:#F2C94C">{{ o.coins }}</span></div>
+              <div style="position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(0deg,#2F8A4E 0 10%,#2A7C46 10% 20%);display:flex;flex-direction:column;justify-content:space-around;padding:6px 2px">
+                <sc-for list="{{ o.lines }}" as="ln" hint-placeholder-count="4">
+                  <div style="display:flex;justify-content:space-around;gap:2px">
+                    <sc-for list="{{ ln.slots }}" as="sl" hint-placeholder-count="2"><span style="display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;max-width:46px"><span style="width:20px;height:20px;border-radius:50%;border:{{ sl.bd }};background:{{ sl.bg }};display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:9px;color:{{ sl.fg }}">{{ sl.q }}</span><span style="font-size:9px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,0.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46px;min-height:11px">{{ sl.n }}</span></span></sc-for>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:4px 8px;font-size:11px;font-weight:600;color:rgba(255,255,255,0.7)"><span>{{ o.lead }}</span><span>{{ o.cnt }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
     </sc-if>
 
     <sc-if value="{{ showTac }}" hint-placeholder-val="{{ false }}">
@@ -186,16 +234,17 @@ button:disabled{cursor:default}
         </div>
       </sc-if>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <sc-if value="{{ canSim }}" hint-placeholder-val="{{ false }}"><button onClick="{{ simStage }}" style="flex:1 1 220px;min-height:56px;border:none;border-radius:2px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:21px;text-transform:uppercase;cursor:pointer">{{ nextLbl }}</button></sc-if>
+        <sc-if value="{{ liveBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ liveShow }}" style="flex:1 1 220px;min-height:56px;border:none;border-radius:2px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:21px;text-transform:uppercase;cursor:pointer">Voltar ao jogo ao vivo</button></sc-if>
+        <sc-if value="{{ canSim }}" hint-placeholder-val="{{ false }}"><button onClick="{{ simStage }}" style="flex:1 1 220px;min-height:56px;border:none;border-radius:2px;background:{{ campReadyBg }};color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:21px;text-transform:uppercase;cursor:pointer">{{ nextLbl }}</button></sc-if>
         <sc-if value="{{ canTac }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openTac }}" style="flex:1 1 160px;min-height:56px;border:1.5px solid #111;border-radius:2px;background:#fff;color:#111;font-family:'Barlow Condensed';font-weight:800;font-size:19px;text-transform:uppercase;cursor:pointer">Minha tática</button></sc-if>
       </div>
-      <sc-if value="{{ waitSim }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#6B6862">O anfitrião simula cada rodada. Você pode mudar sua tática entre as rodadas.</p></sc-if>
+      <sc-if value="{{ waitSim }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#6B6862">{{ readyInfo }}</p></sc-if>
       <section style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;overflow:hidden">
         <div style="display:grid;grid-template-columns:30px minmax(0,1fr) 26px 26px 26px 26px 38px 40px;gap:4px;padding:10px 10px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-align:center"><span>#</span><span style="text-align:left">Técnico</span><span>J</span><span>V</span><span>E</span><span>D</span><span>SG</span><span>PTS</span></div>
         <sc-for list="{{ table }}" as="r" hint-placeholder-count="4">
           <div style="display:grid;grid-template-columns:30px minmax(0,1fr) 26px 26px 26px 26px 38px 40px;gap:4px;padding:8px 10px;min-height:48px;align-items:center;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;border-top:1px solid #EFEDE8;background:{{ r.rowBg }}">
             <span style="justify-self:center;width:26px;height:26px;border-radius:2px;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:16px;background:{{ r.posBg }};color:{{ r.posFg }}">{{ r.pos }}</span>
-            <span style="display:flex;align-items:center;gap:8px;text-align:left;min-width:0"><span style="width:12px;height:12px;flex-shrink:0;border:1.5px solid #111;background:{{ r.color }}"></span><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span></span>
+            <span style="display:flex;align-items:center;gap:8px;text-align:left;min-width:0"><span style="width:24px;height:24px;flex-shrink:0;display:inline-block;background-image:url({{ r.crest }});background-size:contain;background-repeat:no-repeat;background-position:center"></span><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span></span>
             <span>{{ r.j }}</span><span>{{ r.v }}</span><span>{{ r.e }}</span><span>{{ r.d }}</span><span>{{ r.sg }}</span>
             <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">{{ r.pts }}</span>
           </div>
@@ -239,10 +288,17 @@ button:disabled{cursor:default}
   <sc-if value="{{ repOn }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed;inset:0;z-index:60;background:#0D0D0D;color:#fff;overflow-y:auto">
       <div style="max-width:720px;margin:0 auto;padding:14px 14px 40px;display:flex;flex-direction:column;gap:14px">
+        <sc-if value="{{ rIsLive }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.12em;text-transform:uppercase;color:#F2C94C">{{ rStageLbl }}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ rTabs }}" as="tb" hint-placeholder-count="3"><button onClick="{{ tb.go }}" style="min-height:38px;padding:0 10px;border:1px solid rgba(255,255,255,0.4);border-radius:2px;background:{{ tb.bg }};color:{{ tb.fg }};font:inherit;font-size:13px;font-weight:700;cursor:pointer">{{ tb.txt }}</button></sc-for></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ rHasCd }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;font-family:'Barlow Condensed';font-weight:800;font-size:40px;text-transform:uppercase;color:#F2C94C">{{ rCountdown }}</div></sc-if>
         <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:12px;background:#1A1A1A;border-bottom:4px solid #C8102E">
-          <span style="display:flex;align-items:center;justify-content:flex-end;gap:8px;font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase;text-align:right">{{ rHn }}<span style="width:14px;height:14px;flex-shrink:0;border:2px solid #fff;background:{{ rHc }}"></span></span>
+          <span style="display:flex;align-items:center;justify-content:flex-end;gap:8px;font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase;text-align:right">{{ rHn }}<span style="width:30px;height:30px;flex-shrink:0;display:inline-block;background-image:url({{ rHcr }});background-size:contain;background-repeat:no-repeat;background-position:center"></span></span>
           <span style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:1;font-variant-numeric:tabular-nums">{{ rH }} – {{ rA }}</span><span style="font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:0.1em;color:#F2C94C">{{ rClock }}</span></span>
-          <span style="display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase"><span style="width:14px;height:14px;flex-shrink:0;border:2px solid #fff;background:{{ rAc }}"></span>{{ rAn }}</span>
+          <span style="display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase"><span style="width:30px;height:30px;flex-shrink:0;display:inline-block;background-image:url({{ rAcr }});background-size:contain;background-repeat:no-repeat;background-position:center"></span>{{ rAn }}</span>
         </div>
         <sc-if value="{{ rPens }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:20px;color:#F2C94C;text-transform:uppercase">{{ rPenTxt }}</div></sc-if>
         <div style="position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:5/3;border-radius:6px;border:3px solid rgba(255,255,255,0.75);overflow:hidden;background:repeating-linear-gradient(90deg,#2F8A4E 0 10%,#2A7C46 10% 20%)">
@@ -274,8 +330,20 @@ button:disabled{cursor:default}
             <button onClick="{{ rSpeedFn }}" style="flex:1;min-height:48px;border:1px solid rgba(255,255,255,0.4);border-radius:2px;background:transparent;color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:17px;text-transform:uppercase;cursor:pointer">{{ rSpeed }}</button>
             <button onClick="{{ rSkip }}" style="flex:1;min-height:48px;border:1px solid rgba(255,255,255,0.4);border-radius:2px;background:transparent;color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:17px;text-transform:uppercase;cursor:pointer">Pular para o fim</button>
           </sc-if>
-          <button onClick="{{ rClose }}" style="flex-basis:100%;min-height:52px;border:none;border-radius:2px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:19px;text-transform:uppercase;cursor:pointer">Voltar</button>
+          <button onClick="{{ rClose }}" style="flex-basis:100%;min-height:52px;border:none;border-radius:2px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-weight:800;font-size:19px;text-transform:uppercase;cursor:pointer">{{ rCloseLbl }}</button>
         </div>
+        <sc-if value="{{ rTac }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;color:#111;border-top:4px solid #F2C94C;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:20px;text-transform:uppercase">Sua tática · ao vivo</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px">{{ tacForm }}</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ tacStyles }}" as="st" hint-placeholder-count="5"><button onClick="{{ st.pick }}" style="min-height:40px;padding:0 12px;border:1px solid {{ st.bd }};border-radius:2px;background:{{ st.bg }};color:{{ st.fg }};font:inherit;font-weight:600;font-size:14px;cursor:pointer">{{ st.st }}</button></sc-for></div>
+            <sc-for list="{{ tacPlayers }}" as="p" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border-bottom:1px solid #EFEDE8">
+                <span style="display:flex;align-items:center;gap:8px;min-width:0"><span style="width:12px;height:12px;flex-shrink:0;border-radius:50%;background:{{ p.fit }};border:1.5px solid #111"></span><span style="font-weight:600;font-size:15px">{{ p.n }}</span></span>
+                <div style="display:flex;border:1px solid #111;border-radius:2px;overflow:hidden"><sc-for list="{{ p.opts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="min-width:48px;min-height:38px;border:none;border-left:1px solid #111;background:{{ o.bg }};color:{{ o.fg }};font-family:'Barlow Condensed';font-weight:700;font-size:14px;cursor:pointer">{{ o.l }}</button></sc-for></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
         <div style="display:flex;flex-direction:column;background:#1A1A1A">
           <sc-for list="{{ rFeed }}" as="e" hint-placeholder-count="3">
             <div style="display:grid;grid-template-columns:34px auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.08)">
@@ -377,23 +445,35 @@ const FB={apiKey:"AIzaSyBC7HoTnJb7hFFHY37JIDNfKp7y1P3zyhs",authDomain:"supercoca
 const RED='#C8102E',GOLD='#C9A227',BLACK='#111111',WHITE='#FFFFFF';
 Object.assign(ATR,{'Echer':[89,90,80],'Iepsen':[84,94,91],'Tonetto':[91,90,81],'Joca':[88,88,80],'Bezinho':[89,89,80],'Gabi Costa':[86,85,79],'Paulo':[87,85,85],'Jehad':[70,72,78],'Cauã Kives':[67,63,75],'Lukaku':[76,70,79],'Toledo':[85,79,88],'Machaus':[77,85,80],'Lucas Juix':[75,84,86],'Pietro Concci':[75,83,82],'Tadielo':[74,81,84],'Pastl':[84,80,87],'Ico Freitas':[75,88,85],'Gabo':[70,68,71],'Enzo Caloy':[70,70,70],'Madke':[70,77,80],'Loli Fontanive':[77,72,70],'Marco':[80,75,79],'Sander':[60,65,72]});
 Object.assign(OVR,{'Fred TC':84,'Davi Copstein':85});
-const PAL=[['Vermelho','#D6121F'],['Azul','#2f6fe0'],['Verde','#1f9d55'],['Amarelo','#F2C94C'],['Preto','#161616'],['Branco','#FFFFFF'],['Laranja','#F07A1A'],['Roxo','#7B3FBF']];
+const PAL=[['Independiente del Verde','#1E6B3A'],['Rosario Cempal','#1D3C8F'],['Organizados FC','#B3121B'],['Varzeados','#2449D8'],['Ônibus da Vitória','#2A1F6B'],['Ozempic FC','#1B3A7A'],['DM Tour FC','#C8102E'],['Só no Pelo FC','#1E4FA0'],['Chopeiros','#F2C94C'],['Trem Derrota','#2E9B3A']];
+const CR=i=>'escudos/'+(i+1)+'.png';
 const GKS=['Igna','Kopper','Vini Petter','Igor','Jordan','Sucassas','Cacique','Fred TC','Davi Copstein'];
 const POOL=[...Object.keys(ATR),...GKS];
 const isGK=n=>GKS.includes(n);
 const best=n=>{const a=ATR[n]||[75,75,75];return ['att','mid','def'][a.indexOf(Math.max(...a))];};
 const STYLES=Object.keys(STY);
-const BID_T=10000;
+const BID_T=6000;
 const POTN=Object.fromEntries(POTES.flatMap((p,i)=>p[2].map(x=>[x[0],i])));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const code5=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
 const sqArr=p=>p&&p.squad?Object.keys(p.squad):[];
 const needs=p=>{const s=sqArr(p),gk=s.filter(isGK).length;return {gk:gk===0,out:6-(s.length-gk),left:7-s.length};};
 const canTake=(p,n)=>{const q=needs(p);return isGK(n)?q.gk:q.out>0;};
+const elig=(p,L,id)=>id!==L.by&&canTake(p,L.n)&&maxBid(p)>(L.bid||0);
+const allPassed=r=>{const L=r.lot;if(!L)return false;return Object.entries(r.players).filter(([id,p])=>elig(p,L,id)).every(([id])=>L.pass&&L.pass[id]);};
+const FORMS=['2-3-1','3-2-1','2-2-2','3-1-2','1-3-2','2-1-3'];
+const fc=p=>{const [d,m,a]=(p.form||'2-3-1').split('-').map(Number);return {def:d,mid:m,att:a};};
+const placed=p=>{const u={def:0,mid:0,att:0};sqArr(p).forEach(n=>{const r=p.role&&p.role[n];if(!isGK(n)&&r&&u[r]!==undefined)u[r]++;});return u;};
+const freeLine=(p,n)=>{const c=fc(p),u=placed(p),o=['att','mid','def'].sort((x,y)=>ATR[n][RI[y]]-ATR[n][RI[x]]);return o.find(x=>u[x]<c[x])||o[0];};
+const LIGHT=c=>c==='#F2C94C'||c==='#FFFFFF';
 const maxBid=p=>{const q=needs(p);return (p.coins||0)-Math.max(0,q.left-1);};
 const defRole=p=>{const out=sqArr(p).filter(n=>!isGK(n));const byD=[...out].sort((a,b)=>ATR[b][2]-ATR[a][2]);const d=byD.slice(0,2);const rest=out.filter(n=>!d.includes(n)).sort((a,b)=>ATR[b][0]-ATR[a][0]);const o={};out.forEach(n=>o[n]=d.includes(n)?'def':n===rest[0]?'att':'mid');return o;};
 const schedule=ids=>{const t=[...ids];if(t.length%2)t.push(null);const n=t.length,R=[];for(let r=0;r<n-1;r++){const m=[];for(let i=0;i<n/2;i++){const a=t[i],b=t[n-1-i];if(a&&b)m.push(r%2?[b,a]:[a,b]);}R.push(m);t.splice(1,0,t.pop());}return R;};
 const HOLD={gol:3200,sgol:1300,sdef:1300,pen:1600,pdef:2000,trave:1300,def:1100,fora:1000,int:1500,disp:1600,fim:800,fimp:800};
+const MSS=25;
+const simClock=(ev,end,ms)=>{const E=[...ev].sort((a,b)=>a.t-b.t);let cur=0;for(const e of E){const dt=(e.t-cur)*MSS;if(ms<dt)return {c:cur+ms/MSS,focus:null};ms-=dt;cur=e.t;const h=HOLD[e.k]||900;if(ms<h)return {c:cur,focus:e};ms-=h;}return {c:Math.min(end,cur+ms/MSS),focus:null,done:true};};
+const totalMs=(ev,end)=>{const E=[...ev].sort((a,b)=>a.t-b.t);let cur=0,ms=0;E.forEach(e=>{ms+=(e.t-cur)*MSS+(HOLD[e.k]||900);cur=e.t;});return ms+Math.max(0,end-cur)*MSS;};
+const clone=x=>JSON.parse(JSON.stringify(x));
 
 class Component extends DCLogic {
   state={room:null,code:null,nameIn:'',codeIn:'',err:'',t:Date.now(),rep:null,tacOpen:false,shared:false};
@@ -409,14 +489,15 @@ class Component extends DCLogic {
       let saved=null;try{saved=localStorage.getItem('lsc-room');}catch(e){}
       if(saved&&(!q||q===saved))this.listen(saved);
     }).catch(()=>this.setState({err:'Sem conexão com o servidor.'}));
-    this._tk=setInterval(()=>{const r=this.state.room;if(r&&r.phase==='leilao'){this.setState({t:this.now()});this.tryClose();}},250);
+    this._tk=setInterval(()=>{const r=this.state.room;if(r&&r.phase==='leilao'){this.setState({t:this.now()});this.tryClose();if(r.host===this.me)this.botStep();}else if(r&&r.phase==='camp'){if(r.camp&&r.camp.live)this.setState({t:this.now()});this.tryCamp();}},250);
   }
   componentWillUnmount(){this._dead=true;clearInterval(this._tk);clearInterval(this._rt);this.unl&&this.unl();}
   now(){return Date.now()+(this.off||0);}
   R(p){return this.D.ref(this.db,'leilao/'+this.state.code+(p?'/'+p:''));}
   saveName(n){try{localStorage.setItem('lsc-name',n);}catch(e){}}
   listen(code){this.unl&&this.unl();this.setState({code});try{localStorage.setItem('lsc-room',code);}catch(e){}
-    this.unl=this.D.onValue(this.D.ref(this.db,'leilao/'+code),s=>this.setState({room:s.val()}));}
+    this.unl=this.D.onValue(this.D.ref(this.db,'leilao/'+code),s=>{const v=s.val(),prev=this.state.room;this.setState({room:v});this.newStage(prev,v);});}
+  newStage(prev,v){const a=prev&&prev.camp&&prev.camp.live,b=v&&v.camp&&v.camp.live;if(b&&(!a||a.t0!==b.t0))this.setState({liveHide:false,liveSel:null,rep:null});}
   create(){const name=this.state.nameIn.trim();if(!name)return this.setState({err:'Digite seu nome.'});if(!this.db)return this.setState({err:'Conectando… tente de novo.'});
     this.saveName(name);const code=code5(),D=this.D;
     D.set(D.ref(this.db,'leilao/'+code),{host:this.me,phase:'lobby',created:this.now(),players:{[this.me]:{name,color:0,order:0,coins:100}}})
@@ -425,7 +506,7 @@ class Component extends DCLogic {
     if(!name)return this.setState({err:'Digite seu nome.'});if(code.length<5)return this.setState({err:'Digite o código da sala.'});if(!this.db)return this.setState({err:'Conectando… tente de novo.'});
     this.saveName(name);
     D.runTransaction(D.ref(this.db,'leilao/'+code),r=>{if(!r)return r;r.players=r.players||{};if(r.players[me]){r.players[me].name=name;return r;}if(r.phase!=='lobby')return;
-      const ps=Object.values(r.players);if(ps.length>=8)return;const used=ps.map(p=>p.color);const c=[0,1,2,3,4,5,6,7].find(i=>!used.includes(i));
+      const ps=Object.values(r.players);if(ps.length>=8)return;const used=ps.map(p=>p.color);const c=PAL.map((_,i)=>i).find(i=>!used.includes(i));
       r.players[me]={name,color:c,order:ps.reduce((m,p)=>Math.max(m,p.order),-1)+1,coins:100};return r;})
     .then(res=>{const v=res.snapshot.val();if(v&&v.players&&v.players[me]){this.setState({err:''});this.listen(code);}else this.setState({err:!v?'Sala não encontrada.':v.phase!=='lobby'?'O leilão dessa sala já começou.':'Sala cheia (máximo 8).'});})
     .catch(()=>this.setState({err:'Não foi possível entrar.'}));}
@@ -439,24 +520,60 @@ class Component extends DCLogic {
   startAuction(){const r=this.state.room;if(Object.keys(r.players).length<2)return;const queue=shuffle(POOL);
     Object.keys(r.players).forEach(k=>{r.players[k].coins=100;r.players[k].squad=null;});
     this.D.update(this.R(),{phase:'leilao',queue,idx:0,lot:this.openLot(r,queue[0]),log:null,re:null});}
-  tryClose(){const r=this.state.room,L=r&&r.lot;if(!L||L.ends>this.now()-250)return;if(this._cl&&Date.now()-this._cl<800)return;this._cl=Date.now();
+  tryClose(){const r=this.state.room,L=r&&r.lot;if(!L||(L.sold?L.ends>this.now()-250:(L.ends>this.now()-250&&!allPassed(r))))return;if(this._cl&&Date.now()-this._cl<800)return;this._cl=Date.now();
     this.D.runTransaction(this.R(),x=>this.closeTx(x)).catch(()=>{});}
-  closeTx(r){if(!r||r.phase!=='leilao'||!r.lot)return r;const L=r.lot;if(L.ends>this.now()-250)return;
-    if(L.by&&r.players[L.by]&&L.bid>0){const p=r.players[L.by];p.coins-=L.bid;p.squad={...(p.squad||{}),[L.n]:L.bid};r.log=[{n:L.n,by:L.by,v:L.bid},...(r.log||[])].slice(0,5);}
-    else{r.re=r.re||{};if(!r.re[L.n]&&L.elig){r.re[L.n]=1;r.queue=[...r.queue,L.n];}}
-    const ps=Object.values(r.players);let i=(r.idx||0)+1;
+  closeTx(r){if(!r||r.phase!=='leilao'||!r.lot)return r;const L=r.lot;if(L.sold){if(L.ends>this.now()-250)return;const sp=r.players[L.by];if(sp&&!(sp.role&&sp.role[L.n]))sp.role={...(sp.role||{}),[L.n]:freeLine(sp,L.n)};return this.advance(r);}const ap=allPassed(r);if(L.ends>this.now()-250&&!ap)return;
+    if(L.by&&r.players[L.by]&&L.bid>0){const p=r.players[L.by];p.coins-=L.bid;p.squad={...(p.squad||{}),[L.n]:L.bid};if(p.bot&&!isGK(L.n))p.role={...(p.role||{}),[L.n]:freeLine(p,L.n)};r.log=[{n:L.n,by:L.by,v:L.bid},...(r.log||[])].slice(0,5);if(!p.bot&&!isGK(L.n)){r.lot={...L,sold:true,ends:this.now()+12000,pass:null};return r;}}
+    else{r.re=r.re||{};if(!r.re[L.n]&&L.elig&&!ap){r.re[L.n]=1;r.queue=[...r.queue,L.n];}}
+    return this.advance(r);}
+  advance(r){const ps=Object.values(r.players);let i=(r.idx||0)+1;
     while(i<r.queue.length&&!ps.some(p=>canTake(p,r.queue[i])&&maxBid(p)>=1))i++;
     if(ps.every(p=>needs(p).left===0)||i>=r.queue.length){this.finishAuction(r);return r;}
     r.idx=i;r.lot=this.openLot(r,r.queue[i]);return r;}
   finishAuction(r){const taken=new Set();Object.values(r.players).forEach(p=>sqArr(p).forEach(n=>taken.add(n)));let rem=shuffle(POOL.filter(n=>!taken.has(n)));
     Object.values(r.players).forEach(p=>{p.squad=p.squad||{};while(needs(p).gk){const i=rem.findIndex(isGK);if(i<0)break;p.squad[rem[i]]=0;rem.splice(i,1);}
       while(needs(p).out>0){const i=rem.findIndex(n=>!isGK(n));if(i<0)break;p.squad[rem[i]]=0;rem.splice(i,1);}
-      p.role=defRole(p);p.st='Equilibrado';p.ready=false;});
+      p.role=p.role||{};sqArr(p).filter(n=>!isGK(n)&&!p.role[n]).forEach(n=>{p.role[n]=freeLine(p,n);});p.st='Equilibrado';p.ready=!!p.bot;});
     r.phase='formacao';r.lot=null;}
   bid(inc){const r=this.state.room,L=r&&r.lot,M=r.players[this.me];if(!L)return;const amt=(L.bid||0)+inc;if(amt>maxBid(M)||!canTake(M,L.n)||L.by===this.me)return;
-    this.D.runTransaction(this.R('lot'),x=>{if(!x||x.n!==L.n||amt<=x.bid||x.ends<this.now())return;return {...x,bid:amt,by:this.me,ends:this.now()+BID_T};}).catch(()=>{});}
-  setRole(n,x){this.D.update(this.R('players/'+this.me+'/role'),{[n]:x});}
-  setSt(st){this.D.set(this.R('players/'+this.me+'/st'),st);}
+    this.D.runTransaction(this.R('lot'),x=>{if(!x||x.n!==L.n||amt<=x.bid||x.sold||x.ends<this.now())return;return {...x,bid:amt,by:this.me,ends:Math.max(x.ends,this.now()+4000)};}).catch(()=>{});}
+  quickDraft(){this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='lobby'||Object.keys(y.players||{}).length<2)return y;Object.values(y.players).forEach(p=>{p.squad=null;p.role=null;p.coins=100;});this.finishAuction(y);return y;}).catch(()=>{});}
+  pickCrest(i){const me=this.me;this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='lobby'||!y.players||!y.players[me])return y;if(Object.entries(y.players).some(([id,p])=>id!==me&&p.color===i))return;y.players[me].color=i;return y;}).catch(()=>{});}
+  addBot(){const D=this.D;D.runTransaction(this.R(),r=>{if(!r||r.phase!=='lobby')return r;const ps=Object.values(r.players||{});if(ps.length>=8)return;const used=ps.map(p=>p.color);const c=PAL.map((_,i)=>i).find(i=>!used.includes(i));
+      const nb=ps.filter(p=>p.bot).length+1;r.players['bot'+Math.random().toString(36).slice(2,8)]={name:'Bot '+nb,color:c,order:ps.reduce((m,p)=>Math.max(m,p.order),-1)+1,coins:100,bot:true};return r;}).catch(()=>{});}
+  bidAs(id,amt){const L=this.state.room&&this.state.room.lot;if(!L)return;
+    this.D.runTransaction(this.R('lot'),x=>{if(!x||x.n!==L.n||amt<=x.bid||x.sold||x.ends<this.now()||x.by===id)return;return {...x,bid:amt,by:id,ends:Math.max(x.ends,this.now()+4000)};}).catch(()=>{});}
+  passAs(id){const L=this.state.room&&this.state.room.lot;if(!L)return;
+    this.D.runTransaction(this.R('lot'),x=>{if(!x||x.n!==L.n||x.by===id)return;return {...x,pass:{...(x.pass||{}),[id]:true}};}).catch(()=>{});}
+  botStep(){const r=this.state.room,L=r&&r.lot;if(!L||L.sold||L.ends<this.now()+300||this._bb&&Date.now()-this._bb<600)return;
+    const bots=Object.entries(r.players).filter(([id,p])=>p.bot&&elig(p,L,id)&&!(L.pass&&L.pass[id]));if(!bots.length)return;
+    const [id,p]=bots[Math.floor(Math.random()*bots.length)];if(Math.random()>0.35)return;this._bb=Date.now();
+    const base=isGK(L.n)?((OVR[L.n]||80)-74)*1.6:(Math.max(...(ATR[L.n]||[75]))-64)*1.1;const worth=Math.max(1,Math.round(base*(0.6+Math.random()*0.8)));
+    const amt=(L.bid||0)+1+Math.floor(Math.random()*3);if(amt<=Math.min(worth,maxBid(p)))this.bidAs(id,amt);else this.passAs(id);}
+  pass(){const L=this.state.room&&this.state.room.lot,me=this.me;if(!L)return;
+    this.D.runTransaction(this.R('lot'),x=>{if(!x||x.n!==L.n||x.by===me)return;return {...x,pass:{...(x.pass||{}),[me]:true}};}).catch(()=>{});}
+  setRole(n,x){const r=this.state.room,L=r&&r.lot,me=this.me;
+    if(r&&r.phase==='leilao'&&L&&L.sold&&L.n===n&&L.by===me){this.D.runTransaction(this.R(),y=>{if(!y||!y.lot||!y.lot.sold||y.lot.n!==n)return y;const p=y.players[me];p.role={...(p.role||{}),[n]:x};return this.advance(y);}).catch(()=>{});return;}
+    this.D.update(this.R('players/'+me+'/role'),{[n]:x});this.liveRegen({role:{[n]:x}});}
+  setForm(fm){this.D.set(this.R('players/'+this.me+'/form'),fm);}
+  setSt(st){this.D.set(this.R('players/'+this.me+'/st'),st);this.liveRegen({st});}
+  liveRegen(ch){const r=this.state.room,lv=r&&r.camp&&r.camp.live,me=this.me;if(!lv||r.phase!=='camp')return;const el=this.now()-lv.t0;
+    const gid=Object.keys(lv.games).find(g=>lv.games[g].h===me||lv.games[g].a===me);if(!gid)return;const X=lv.games[gid];const q=simClock(X.ev||[],X.end,Math.max(0,el));if(q.c>=X.dur-20)return;
+    const P=clone(r.players),M=P[me];if(ch.role)M.role={...(M.role||{}),...ch.role};if(ch.st)M.st=ch.st;this.setEngine({players:P});
+    const from=el<=0?0:Math.floor(q.c)+3;const m=genMatch(X.h,X.a,X.ko,from,from?(X.ev||[]):[]);
+    this.D.update(this.R('camp/live/games/'+gid),{ev:clone(m.ev),end:m.end});}
+  tryCamp(){const r=this.state.room,c=r&&r.camp;if(!c||this._cp&&Date.now()-this._cp<1500)return;const now=this.now();
+    if(c.live){const lv=c.live,mx=Math.max(0,...Object.values(lv.games||{}).map(X=>totalMs(X.ev||[],X.end)));if(now-lv.t0<mx+3000)return;this._cp=Date.now();
+      this.D.runTransaction(this.R(),y=>{if(!y||!y.camp||!y.camp.live||y.camp.live.t0!==lv.t0)return y;
+        Object.entries(y.camp.live.games||{}).forEach(([g,X])=>{const ev=X.ev||[],gh=ev.filter(e=>e.k==='gol'&&e.s==='h').length,ga=ev.filter(e=>e.k==='gol'&&e.s==='a').length;let pw='';
+          if(X.ko&&gh===ga){const sh=ev.filter(e=>e.k==='sgol'&&e.s==='h').length,sa=ev.filter(e=>e.k==='sgol'&&e.s==='a').length;pw=sh>sa?'h':'a';}
+          y.camp.res={...(y.camp.res||{}),[g]:{h:X.h,a:X.a,gh,ga,pw,ev,end:X.end,ko:!!X.ko}};});
+        y.camp.st=(y.camp.st||0)+1;y.camp.live=null;y.camp.ready=null;if(y.camp.st>=this.stagesOf(y).length)y.phase='fim';return y;}).catch(()=>{});return;}
+    const SG=this.stagesOf(r);if((c.st||0)>=SG.length)return;const ids=Object.keys(r.players),rd=c.ready||{};if(!ids.every(id=>r.players[id].bot||rd[id]))return;this._cp=Date.now();
+    this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='camp'||!y.camp||y.camp.live)return y;const rd2=y.camp.ready||{};if(!Object.keys(y.players).every(id=>y.players[id].bot||rd2[id]))return;
+      const st=this.stagesOf(y)[y.camp.st||0];if(!st)return;const pairs=this.pairsOf(y,st);this.setEngine(y);const games={};
+      pairs.forEach(([h,a],j)=>{if(!h||!a)return;const m=genMatch(h,a,st.ko);games[st.key+'-'+j]={h,a,ko:!!st.ko,dur:st.ko?1440:900,ev:clone(m.ev),end:m.end};});
+      if(st.ko)y.camp.ko={...(y.camp.ko||{}),[st.key]:pairs};y.camp.live={key:st.key,label:st.label,t0:this.now()+4000,games};return y;}).catch(()=>{});}
   startCamp(){const r=this.state.room,ids=Object.keys(r.players).sort((a,b)=>r.players[a].order-r.players[b].order);
     this.D.update(this.R(),{phase:'camp',camp:{rounds:schedule(shuffle(ids)),st:0}});}
   setEngine(r){TEAMS={};FORM={};PKT={};
@@ -490,9 +607,18 @@ class Component extends DCLogic {
     this._rt=setInterval(()=>{const L=this.state.rep;if(!L){clearInterval(this._rt);return;}const X=(((this.state.room||{}).camp||{}).res||{})[L.gid];if(!X)return;
       const now=Date.now();if(now<L.pu)return;const end=X.end||900,ev=X.ev||[];let c=Math.min(end,L.clock+4*L.speed);const e=ev.find(q=>q.t>L.clock&&q.t<=c);
       if(e){c=e.t;this.setState({rep:{...L,clock:c,focus:e,pu:now+(HOLD[e.k]||900)/L.speed}});}else this.setState({rep:{...L,clock:c,focus:null}});
-      if(c>=end)clearInterval(this._rt);},100);}
-  repVals(r){const L=this.state.rep,X=L&&(((r.camp||{}).res)||{})[L.gid];if(!X)return {repOn:false};
-    const P=r.players,tm=id=>({name:P[id].name,color:PAL[P[id].color][1]}),T={h:tm(X.h),a:tm(X.a)},ev=X.ev||[],c=L.clock,shown=ev.filter(e=>e.t<=c),end=X.end||900,done=c>=end;
+      if(c>=end){clearInterval(this._rt);if(this._q&&this._q.length){const nx=this._q.shift();setTimeout(()=>{if(this.state.rep)this.watch(nx);},2500);}}},100);}
+  liveVals(r){const c=r.camp,lv=c&&c.live;if(!lv||this.state.liveHide||r.phase!=='camp'||!lv.games)return null;const P=r.players,me=this.me,el=this.now()-lv.t0,gs=Object.keys(lv.games).sort();if(!gs.length)return null;
+    const sel=lv.games[this.state.liveSel]?this.state.liveSel:(gs.find(g=>lv.games[g].h===me||lv.games[g].a===me)||gs[0]);
+    const at=g=>simClock(lv.games[g].ev||[],lv.games[g].end,Math.max(0,el));
+    const tabs=gs.map(g=>{const Y=lv.games[g],q=at(g),ev=(Y.ev||[]).filter(e=>e.t<=q.c),a=ev.filter(e=>e.k==='gol'&&e.s==='h').length,b=ev.filter(e=>e.k==='gol'&&e.s==='a').length;
+      return {txt:P[Y.h].name+' '+a+'–'+b+' '+P[Y.a].name+(q.done?' · fim':''),bg:g===sel?WHITE:'transparent',fg:g===sel?BLACK:WHITE,go:()=>this.setState({liveSel:g})};});
+    const X=lv.games[sel],q=at(sel),mine=X.h===me||X.a===me;
+    return {...this.matchView(r,X,q.c,q.focus,1),repOn:true,rIsLive:true,rRunning:false,rTabs:tabs,rStageLbl:lv.label+' · ao vivo',rHasCd:el<0,rCountdown:'Começa em '+Math.max(1,Math.ceil(-el/1000)),
+      rTac:mine&&q.c<X.dur-20,rCloseLbl:'Ver tabela',rClose:()=>this.setState({liveHide:true})};}
+  repVals(r){const L=this.state.rep,X=L&&(((r.camp||{}).res)||{})[L.gid];if(!X)return {repOn:false,rIsLive:false,rTac:false,rHasCd:false};return {...this.matchView(r,X,L.clock,L.focus,L.speed),rIsLive:false,rTac:false,rHasCd:false,rCloseLbl:'Voltar'};}
+  matchView(r,X,c0,f0,sp){const L={clock:c0,focus:f0,speed:sp||1};
+    const P=r.players,tm=id=>({name:P[id].name,color:PAL[P[id].color][1],crest:CR(P[id].color)}),T={h:tm(X.h),a:tm(X.a)},ev=X.ev||[],c=L.clock,shown=ev.filter(e=>e.t<=c),end=X.end||900,done=c>=end;
     const cnt=(k,x)=>shown.filter(e=>e.k===k&&e.s===x).length,shoot=shown.some(e=>e.k==='disp'),mm=t=>Math.floor(t/60)+"'";
     const milagre=n=>POTN[n]>=4&&POTN[n]<6,BAG=' Que cara bagre, hein!';
     const TAG={gol:['GOL',RED,WHITE],pen:['PÊNALTI',GOLD,BLACK],pdef:['DEFENDEU',BLACK,WHITE],def:['DEFESA','#2f6fe0',WHITE],fora:['PRA FORA','#E3E0DA',BLACK],trave:['TRAVE','#E3E0DA',BLACK],int:['INTERVALO','#E3E0DA',BLACK],fim:['FIM','#111',WHITE],disp:['PÊNALTIS',GOLD,BLACK],sgol:['CONVERTEU','#1f9d55',WHITE],sdef:['PERDEU','#111',WHITE],fimp:['FIM',BLACK,WHITE]};
@@ -512,7 +638,7 @@ class Component extends DCLogic {
     const rowsOf=id=>{const p=P[id],out=sqArr(p).filter(n=>!isGK(n)),ro=n=>(p.role&&p.role[n])||best(n);return ['def','mid','att'].map(x=>out.filter(n=>ro(n)===x)).filter(x=>x.length);};
     const dots=(id,side)=>{const R=rowsOf(id),col=PAL[P[id].color][1],o=[];R.forEach((row,i)=>row.forEach((n,j)=>{const x=15+i*(27/Math.max(1,R.length-1));o.push({n,x:(side==='h'?x:100-x)+'%',y:((j+1)/(row.length+1)*100)+'%',c:col});}));
       o.push({n:sqArr(P[id]).find(isGK)||'',x:side==='h'?'5%':'95%',y:'50%',c:'#F2C94C'});return o;};
-    return {repOn:true,rHn:T.h.name,rAn:T.a.name,rHc:T.h.color,rAc:T.a.color,rH:String(cnt('gol','h')),rA:String(cnt('gol','a')),
+    return {repOn:true,rHn:T.h.name,rAn:T.a.name,rHc:T.h.color,rHcr:T.h.crest,rAcr:T.a.crest,rAc:T.a.color,rH:String(cnt('gol','h')),rA:String(cnt('gol','a')),
       rPens:shoot,rPenTxt:'Pênaltis '+cnt('sgol','h')+' – '+cnt('sgol','a'),
       rClock:done?'Encerrado':shoot?'Pênaltis':String(Math.floor(c/60)).padStart(2,'0')+':'+String(Math.floor(c%60)).padStart(2,'0'),
       rBallX:bx+'%',rBallY:by+'%',rDots:[...dots(X.h,'h'),...dots(X.a,'a')],
@@ -521,31 +647,44 @@ class Component extends DCLogic {
       rRunning:!done,rSpeed:L.speed===1?'Acelerar 3×':'Velocidade normal',
       rSpeedFn:()=>this.setState(s=>({rep:{...s.rep,speed:s.rep.speed===1?3:1}})),
       rSkip:()=>{clearInterval(this._rt);this.setState(s=>({rep:{...s.rep,clock:end,focus:null}}));},
-      rClose:()=>{clearInterval(this._rt);this.setState({rep:null});}};}
+      rClose:()=>{clearInterval(this._rt);this._q=null;this.setState({rep:null});}};}
   renderVals(){
     const S=this.state,r=S.room,me=this.me,inRoom=!!(r&&r.players&&me&&r.players[me]);
     const V={nameIn:S.nameIn,codeIn:S.codeIn,err:S.err,hasErr:!!S.err,codeTxt:S.code||'',inRoom,
       onName:e=>this.setState({nameIn:e.target.value}),onCode:e=>this.setState({codeIn:e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')}),
       create:()=>this.create(),join:()=>this.join(),leave:()=>this.leave(),
-      vHome:!inRoom,vLobby:false,vAuction:false,vForm:false,vCamp:false,showTac:false,repOn:false,isHost:false,notHost:false};
+      vHome:!inRoom,mainW:'720px',vLobby:false,vAuction:false,vForm:false,vCamp:false,showTac:false,repOn:false,isHost:false,notHost:false};
     if(!inRoom)return V;
     const P=r.players,ids=Object.keys(P).sort((a,b)=>P[a].order-P[b].order),isHost=r.host===me,M=P[me],N=ids.length;
-    const tm=id=>P[id]?{name:P[id].name,color:PAL[P[id].color][1]}:{name:'?',color:'#ccc'};
+    const tm=id=>P[id]?{name:P[id].name,color:PAL[P[id].color][1],crest:CR(P[id].color)}:{name:'?',color:'#ccc',crest:CR(0)};
+    V.mainW=r.phase==='leilao'?'1240px':'720px';
     Object.assign(V,{isHost,notHost:!isHost,vLobby:r.phase==='lobby',vAuction:r.phase==='leilao',vForm:r.phase==='formacao',vCamp:r.phase==='camp'||r.phase==='fim'});
     V.share=()=>this.share();V.shareLbl=S.shared?'Link copiado!':'Convidar a galera';
-    V.lobbyPlayers=ids.map(id=>({...tm(id),tag:id===r.host?'Anfitrião':'',me:id===me?'(você)':''}));
-    V.lobbyCount=N+' de 8';const cs=N>=2;V.cantStart=!cs;V.startBg=cs?RED:'#E3E0DA';V.startFg=cs?WHITE:'#8A867E';V.startLbl=cs?'Começar leilão':'Precisa de 2 técnicos';V.startAuction=()=>this.startAuction();
+    V.addBot=()=>this.addBot();V.quickDraft=()=>this.quickDraft();V.canQuick=isHost&&N>=2;V.canBot=isHost&&N<8;
+    V.lobbyPlayers=ids.map(id=>({...tm(id),tag:id===r.host?'Anfitrião':P[id].bot?'Bot':'',me:id===me?'(você)':''}));
+    V.lobbyCount=N+' de 8';V.crests=PAL.map((c,i)=>{const by=ids.find(id=>P[id].color===i),on=by===me,tk=!!by&&!on;return {img:CR(i),name:c[0],bd:on?'#C8102E':'#E3E0DA',bw:on?'3px':'1px',op:tk?'0.3':'1',dis:tk,sub:tk?P[by].name:on?'Seu escudo':'',go:()=>this.pickCrest(i)};});const cs=N>=2;V.cantStart=!cs;V.startBg=cs?RED:'#E3E0DA';V.startFg=cs?WHITE:'#8A867E';V.startLbl=cs?'Começar leilão':'Precisa de 2 técnicos';V.startAuction=()=>this.startAuction();
     if(r.phase==='leilao'&&r.lot){const L=r.lot,rem=Math.max(0,L.ends-S.t),n=L.n,gk=isGK(n);
-      V.lotName=n;V.lotTag=gk?'Goleiro':{att:'Atacante',mid:'Meio-campo',def:'Defensor'}[best(n)];
+      V.lotName=n;V.lotTag=gk?'Goleiro':'Melhor posição: '+{att:'Atacante',mid:'Meio-campo',def:'Defensor'}[best(n)];if(L.sold)V.lotTag='Vendido para '+(P[L.by]?P[L.by].name:'')+' por '+L.bid;
       V.lotRatings=gk?[{l:'GOL',v:String(OVR[n]||80)}]:[['ATA',0],['MEIO',1],['DEF',2]].map(([l,i])=>({l,v:String(ATR[n][i])}));
-      V.timerW=Math.min(100,rem/BID_T*100)+'%';V.timerC=rem<3000?RED:'#F2C94C';V.timerTxt=Math.ceil(rem/1000)+'s';
+      V.timerW=Math.min(100,rem/(L.sold?12000:BID_T)*100)+'%';V.timerC=rem<3000?RED:'#F2C94C';V.timerTxt=Math.ceil(rem/1000)+'s';
       V.hasBid=!!L.by&&!!P[L.by];V.noBid=!V.hasBid;V.bidVal=String(L.bid);V.bidBy=V.hasBid?P[L.by].name:'';V.bidColor=V.hasBid?PAL[P[L.by].color][1]:'transparent';
-      const mx=maxBid(M),ok=canTake(M,n),mine=L.by===me,closed=rem<=0;
-      V.bids=[1,2,5,10].map(inc=>{const amt=(L.bid||0)+inc,en=ok&&!mine&&!closed&&amt<=mx;return {lbl:'+'+inc,amt:String(amt),dis:!en,bg:en?RED:'#E3E0DA',fg:en?WHITE:'#8A867E',go:()=>this.bid(inc)};});
+      const mx=maxBid(M),ok=canTake(M,n),mine=L.by===me,closed=rem<=0||!!L.sold,passed=!!(L.pass&&L.pass[me]);
+      V.autoPos=gk?'Vai para o gol do time de quem comprar':'Entra no time como '+{att:'atacante',mid:'meio-campo',def:'defensor'}[best(n)];
+      V.canPass=ok&&!mine&&!closed&&!passed&&mx>(L.bid||0);V.passFn=()=>this.pass();
+      const np=Object.keys(L.pass||{}).length;V.passInfo=passed?'Você passou neste jogador':np?np+(np>1?' técnicos passaram':' técnico passou'):'';V.hasPassInfo=!!V.passInfo;
+      V.bids=[1,2,5,10].map(inc=>{const amt=(L.bid||0)+inc,en=ok&&!mine&&!closed&&!passed&&amt<=mx;return {lbl:'+'+inc,amt:String(amt),dis:!en,bg:en?RED:'#E3E0DA',fg:en?WHITE:'#8A867E',go:()=>this.bid(inc)};});
       const q=needs(M);V.myLine='Você: '+M.coins+' moedas · '+sqArr(M).length+'/7 jogadores'+(q.gk?' · falta goleiro':'');V.myMax='Lance máximo agora: '+Math.max(0,mx);
-      V.why=!ok?(gk?'Você já tem goleiro.':'Seu time de linha já está completo.'):mine?'Seu lance está na frente.':closed?'Fechando…':mx<1?'Sem moedas para este lance.':'';V.hasWhy=!!V.why;
+      V.why=L.sold?(mine?'Escale o '+n+' no seu campo para o leilão continuar.':'Aguardando '+(P[L.by]?P[L.by].name:'')+' escalar o '+n+'…'):!ok?(gk?'Você já tem goleiro.':'Seu time de linha já está completo.'):mine?'Seu lance está na frente.':closed?'Fechando…':mx<1?'Sem moedas para este lance.':'';V.hasWhy=!!V.why;
       V.progress='Jogador '+((r.idx||0)+1)+' de '+(r.queue||[]).length;
-      V.auctionTeams=ids.map(id=>{const p=P[id],sq=sqArr(p);return {...tm(id),coins:String(p.coins),cnt:sq.length+'/7',sq:sq.map(x=>({n:x,price:String(p.squad[x])})),hasSq:sq.length>0,bd:id===me?'#111':'#E3E0DA'};});
+      const linesOf=(p,col,mine,pendN)=>{const c=fc(p),sq=sqArr(p),ro=n=>p.role&&p.role[n],u=placed(p),lc=LIGHT(col)?'#111':'#fff';
+        const out=[['att','ATA'],['mid','MEI'],['def','DEF']].map(([x,l])=>{const ps=sq.filter(n=>!isGK(n)&&ro(n)===x);return {slots:Array.from({length:Math.max(c[x],ps.length)},(_,i)=>{const n=ps[i]||'';const can=mine&&!n&&pendN&&u[x]<c[x];
+          return {n,l,q:n?'':l.slice(0,1),bd:n?'3px solid #111':can?'3px solid #F2C94C':'2px dashed rgba(255,255,255,0.65)',bg:n?col:can?'rgba(242,201,76,0.25)':'rgba(0,0,0,0.12)',fg:n?lc:'#fff',sh:can?'0 0 0 5px rgba(242,201,76,0.3)':'none',off:!can,cur:can?'pointer':'default',go:()=>{if(can)this.setRole(pendN,x);}};})};});
+        const g=sq.find(isGK);out.push({slots:[{n:g||'',l:'GOL',q:g?'':'G',bd:g?'3px solid #111':'2px dashed rgba(255,255,255,0.65)',bg:g?'#F2C94C':'rgba(0,0,0,0.12)',fg:g?'#111':'#fff',sh:'none',off:true,cur:'default',go:()=>{}}]});return out;};
+      const myPend=sqArr(M).filter(x=>!isGK(x)&&!(M.role&&M.role[x]));V.hasPend=myPend.length>0;V.pendTxt=myPend.length?'Toque numa vaga do campo para escalar '+myPend[0]:'';
+      V.myName=M.name;V.myCrest=CR(M.color);V.myCoins=String(M.coins);const vag=7-sqArr(M).length;V.mySlotsTxt=M.coins+' moedas para '+vag+(vag===1?' vaga':' vagas')+(vag?' · média de '+Math.floor(M.coins/vag)+' por vaga':'');
+      V.myLines=linesOf(M,PAL[M.color][1],true,myPend[0]);
+      const pu=placed(M);V.forms=FORMS.map(fm=>{const [d,m,a]=fm.split('-').map(Number),ok2=pu.def<=d&&pu.mid<=m&&pu.att<=a,on=(M.form||'2-3-1')===fm;return {f:fm,go:()=>{if(ok2)this.setForm(fm);},off:!ok2,bg:on?'#C8102E':'transparent',fg:'#fff',bd:on?'#C8102E':'rgba(255,255,255,0.35)',op:ok2?'1':'0.35'};});
+      V.others=ids.filter(id=>id!==me).map(id=>{const p=P[id],col=PAL[p.color][1],lead=L.by===id;return {name:p.name,color:col,crest:CR(p.color),coins:String(p.coins),cnt:sqArr(p).length+'/7',lead:lead?'Na frente':'',bd:lead?'#C9A227':'transparent',lines:linesOf(p,col,false,null)};});
       V.log=(r.log||[]).map(x=>({txt:x.n+' → '+tm(x.by).name,v:x.v+' moedas',color:tm(x.by).color}));V.hasLog=V.log.length>0;}
     const out=sqArr(M).filter(n=>!isGK(n)),ro=n=>(M.role&&M.role[n])||best(n),cnt=x=>out.filter(n=>ro(n)===x).length;
     V.tacPlayers=out.map(n=>{const v=ATR[n][{att:0,mid:1,def:2}[ro(n)]],g=Math.max(...ATR[n])-v;return {n,fit:g<=2?'#1f9d55':g<=7?'#F2C94C':'#D6121F',opts:[['def','DEF'],['mid','MEIO'],['att','ATA']].map(([x,l])=>({l,bg:ro(n)===x?BLACK:WHITE,fg:ro(n)===x?WHITE:BLACK,pick:()=>this.setRole(n,x)}))};});
@@ -560,11 +699,15 @@ class Component extends DCLogic {
     if(V.vCamp&&r.camp){const c=r.camp,res=c.res||{},SG=this.stagesOf(r),st=c.st||0,qn=N>=6?6:N>=4?4:2;
       V.table=this.table(r).map((x,i)=>({...tm(x.id),pos:String(i+1),j:String(x.j),v:String(x.v),e:String(x.e),d:String(x.d),sg:(x.gp-x.gc>0?'+':'')+(x.gp-x.gc),pts:String(x.pts),posBg:i<qn?RED:'#E3E0DA',posFg:i<qn?WHITE:'#6B6862',rowBg:x.id===me?'#FBF3D6':'transparent'}));
       V.stages=SG.map((s,i)=>{const pairs=!s.ko?(c.rounds[+s.key.slice(1)]||[]):(c.ko&&c.ko[s.key])||null;
-        const games=(pairs||[]).map(([h,a],j)=>{const gid=s.key+'-'+j,x=res[gid],H=tm(h),A=tm(a);return {hn:H.name,hc:H.color,an:A.name,ac:A.color,score:x?x.gh+' – '+x.ga:'×',scoreBg:x?BLACK:'#EFEDE8',scoreFg:x?WHITE:'#8A867E',off:!x,watch:()=>this.watch(gid),note:x?(x.pw?(x.pw==='h'?H.name:A.name)+' vence nos pênaltis · Assistir':'Assistir'):''};});
+        const games=(pairs||[]).map(([h,a],j)=>{const gid=s.key+'-'+j,x=res[gid],H=tm(h),A=tm(a);return {hn:H.name,hc:H.color,an:A.name,ac:A.color,score:x?x.gh+' – '+x.ga:'×',scoreBg:x?BLACK:'#EFEDE8',scoreFg:x?WHITE:'#8A867E',off:!x,watch:()=>{this._q=null;this.watch(gid);},note:x?(x.pw?(x.pw==='h'?H.name:A.name)+' vence nos pênaltis · Assistir':'Assistir'):''};});
         const inR=new Set((pairs||[]).flat()),folga=!s.ko&&N%2?ids.filter(id=>!inR.has(id)).map(id=>P[id].name).join(''):'';
         const desc=pairs?'':s.key==='qf'?'3º × 6º e 4º × 5º':s.key==='sf'?(N>=6?'1º × vencedor de 4º×5º · 2º × vencedor de 3º×6º':'1º × 4º e 2º × 3º'):(N>=4?'Vencedores das semifinais':'1º × 2º');
         return {title:s.label,sub:i===st&&r.phase==='camp'?'Próxima':folga?'Folga: '+folga:'',games,desc,hasDesc:!!desc};});
-      V.canSim=isHost&&r.phase==='camp'&&st<SG.length;V.nextLbl=st<SG.length?'Simular '+SG[st].label:'';V.simStage=()=>this.simStage();V.waitSim=!isHost&&r.phase==='camp';
+      const lv=c.live,rd=c.ready||{},hum=ids.filter(id=>!P[id].bot),iR=!!rd[me];
+      V.canSim=r.phase==='camp'&&!lv&&st<SG.length;V.nextLbl=st<SG.length?(iR?'Pronto ✓ · aguardando':'Estou pronto · '+SG[st].label):'';V.campReadyBg=iR?'#1f9d55':RED;
+      V.simStage=()=>this.D.set(this.R('camp/ready/'+me),iR?null:true);V.waitSim=V.canSim;
+      const miss=hum.filter(id=>!rd[id]).map(id=>P[id].name);V.readyInfo='Prontos: '+(hum.length-miss.length)+' de '+hum.length+(miss.length?' · Aguardando: '+miss.join(', '):'')+'. Dá para mudar a tática antes e durante os jogos.';
+      V.liveBack=!!lv&&!!S.liveHide;V.liveShow=()=>this.setState({liveHide:false});
       const gs={},ga={},gp={};Object.values(res).forEach(x=>{(x.ev||[]).forEach(e=>{if(e.k==='gol'){const k=(e.s==='h'?x.h:x.a);const g=gs[e.n]||(gs[e.n]={n:e.n,k,g:0,a:0});g.g++;if(e.as){const q=gs[e.as]||(gs[e.as]={n:e.as,k,g:0,a:0});q.a++;}}});
         ga[x.h]=(ga[x.h]||0)+x.ga;ga[x.a]=(ga[x.a]||0)+x.gh;gp[x.h]=(gp[x.h]||0)+1;gp[x.a]=(gp[x.a]||0)+1;});
       const sc=Object.values(gs).filter(p=>p.g>0).sort((a,b)=>b.g-a.g||a.n.localeCompare(b.n));
@@ -579,7 +722,7 @@ class Component extends DCLogic {
           sc[0]?{title:'Artilheiro',n:sc[0].n,color:tm(sc[0].k).color,extra:'Time de '+tm(sc[0].k).name+' · '+sc[0].g+' gols',bg:BLACK,fg:WHITE}:null,
           gk?{title:'Luva de Ouro',n:gk.n,color:tm(gk.id).color,extra:'Time de '+tm(gk.id).name+' · '+gk.c+' gols sofridos em '+gk.j+' jogos',bg:WHITE,fg:BLACK}:null].filter(Boolean);}
     }
-    Object.assign(V,this.repVals(r));
+    Object.assign(V,this.liveVals(r)||this.repVals(r));
     return V;
   }
 }
