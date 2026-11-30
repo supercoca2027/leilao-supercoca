@@ -446,7 +446,7 @@ const RED='#C8102E',GOLD='#C9A227',BLACK='#111111',WHITE='#FFFFFF';
 Object.assign(ATR,{'Echer':[89,90,80],'Iepsen':[84,94,91],'Tonetto':[91,90,81],'Joca':[88,88,80],'Bezinho':[89,89,80],'Gabi Costa':[86,85,79],'Paulo':[87,85,85],'Jehad':[70,72,78],'Cauã Kives':[67,63,75],'Lukaku':[76,70,79],'Toledo':[85,79,88],'Machaus':[77,85,80],'Lucas Juix':[75,84,86],'Pietro Concci':[75,83,82],'Tadielo':[74,81,84],'Pastl':[84,80,87],'Ico Freitas':[75,88,85],'Gabo':[70,68,71],'Enzo Caloy':[70,70,70],'Madke':[70,77,80],'Loli Fontanive':[77,72,70],'Marco':[80,75,79],'Sander':[60,65,72]});
 Object.assign(OVR,{'Fred TC':84,'Davi Copstein':85});
 const PAL=[['Independiente del Verde','#1E6B3A'],['Rosario Cempal','#1D3C8F'],['Organizados FC','#B3121B'],['Varzeados','#2449D8'],['Ônibus da Vitória','#2A1F6B'],['Ozempic FC','#1B3A7A'],['DM Tour FC','#C8102E'],['Só no Pelo FC','#1E4FA0'],['Chopeiros','#F2C94C'],['Trem Derrota','#2E9B3A']];
-const CR=i=>'escudos/'+(i+1)+'.png';
+const CR=i=>(location.pathname.endsWith('.dc.html')?'escudos/':'')+(i+1)+'.png';
 const GKS=['Igna','Kopper','Vini Petter','Igor','Jordan','Sucassas','Cacique','Fred TC','Davi Copstein'];
 const POOL=[...Object.keys(ATR),...GKS];
 const isGK=n=>GKS.includes(n);
