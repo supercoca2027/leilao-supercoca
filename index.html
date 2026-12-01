@@ -730,9 +730,12 @@ class Component extends DCLogic {
         const bon=k=>k===ch?3:fin.includes(k)?2:semi.includes(k)?1:0;
         const bo=Object.values(gs).map(p=>({...p,s:p.g+p.a*0.7+bon(p.k)+(Math.max(...(ATR[p.n]||[75]))-80)*0.1})).sort((a,b)=>b.s-a.s)[0];
         const gk=ids.map(id=>({id,n:sqArr(P[id]).find(isGK)||'',r:(ga[id]||0)/Math.max(1,gp[id]||1),c:ga[id]||0,j:gp[id]||0})).sort((a,b)=>a.r-b.r)[0];
+        const adv=new Set();Object.entries(res).forEach(([k,m])=>{if(/^(sf|f)-/.test(k)){adv.add(m.h);adv.add(m.a);}});const N2=ids.length,elim=ids.filter(id=>!adv.has(id)||(N2<4&&false));
+        const bg=elim.flatMap(id=>sqArr(P[id]).filter(n=>!isGK(n)&&Math.max(...(ATR[n]||[0]))>=78).map(n=>{const q=gs[n]||{g:0,a:0},mx=Math.max(...ATR[n]);return {n,id,g:q.g,a:q.a,s:(mx-80)*0.6-(q.g+q.a*0.7)*1.6+((n.length*7)%5)*0.05};})).sort((a,b)=>b.s-a.s)[0];
         V.awards=[bo?{title:'Bola de Ouro',n:bo.n,color:tm(bo.k).color,extra:'Time de '+tm(bo.k).name+' · '+bo.g+' gols · '+bo.a+' assist.',bg:GOLD,fg:BLACK}:null,
           sc[0]?{title:'Artilheiro',n:sc[0].n,color:tm(sc[0].k).color,extra:'Time de '+tm(sc[0].k).name+' · '+sc[0].g+' gols',bg:BLACK,fg:WHITE}:null,
-          gk?{title:'Luva de Ouro',n:gk.n,color:tm(gk.id).color,extra:'Time de '+tm(gk.id).name+' · '+gk.c+' gols sofridos em '+gk.j+' jogos',bg:WHITE,fg:BLACK}:null].filter(Boolean);}
+          gk?{title:'Luva de Ouro',n:gk.n,color:tm(gk.id).color,extra:'Time de '+tm(gk.id).name+' · '+gk.c+' gols sofridos em '+gk.j+' jogos',bg:WHITE,fg:BLACK}:null,
+          bg?{title:'Bagre d\'Or',n:bg.n,color:tm(bg.id).color,extra:'Time de '+tm(bg.id).name+' · '+bg.g+' gols · '+bg.a+' assist. · caiu antes da semi',bg:'#5B4A3A',fg:WHITE}:null].filter(Boolean);}
     }
     Object.assign(V,this.liveVals(r)||this.repVals(r));
     return V;
