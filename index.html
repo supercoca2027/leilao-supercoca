@@ -210,8 +210,8 @@ button:disabled{cursor:default}
         <div style="padding:12px 16px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.1em;text-transform:uppercase">Elencos</div>
         <sc-for list="{{ readyList }}" as="p" hint-placeholder-count="4">
           <div style="display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-top:1px solid #EFEDE8">
-            <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;flex-shrink:0;border:2px solid #111;background:{{ p.color }}"></span><span style="font-weight:700;font-size:16px">{{ p.name }}</span><span style="margin-left:auto;font-size:13px;font-weight:700;color:{{ p.stc }}">{{ p.st }}</span></div>
-            <span style="font-size:13px;line-height:1.45;color:#4A4741">{{ p.sq }}</span>
+            <div style="display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;flex-shrink:0;border:2px solid #111;background:{{ p.color }}"></span><span style="font-weight:700;font-size:16px">{{ p.name }}</span><span style="margin-left:auto;font-size:13px;font-weight:700;color:{{ p.stc }}">{{ p.st }}</span><span style="display:flex;flex-direction:column;align-items:center;padding:3px 10px;background:#111;color:#fff;border-radius:2px"><span style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#F2C94C">Média</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;line-height:1">{{ p.avg }}</span></span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ p.pl }}" as="x" hint-placeholder-count="7"><span style="display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #E3E0DA;border-radius:2px;font-size:13px"><span style="font-size:10px;font-weight:700;color:#8A867E">{{ x.pos }}</span><span style="font-weight:600">{{ x.n }}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:16px;color:#C8102E">{{ x.ov }}</span></span></sc-for></div>
           </div>
         </sc-for>
       </section>
@@ -239,6 +239,7 @@ button:disabled{cursor:default}
         <sc-if value="{{ canTac }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openTac }}" style="flex:1 1 160px;min-height:56px;border:1.5px solid #111;border-radius:2px;background:#fff;color:#111;font-family:'Barlow Condensed';font-weight:800;font-size:19px;text-transform:uppercase;cursor:pointer">Minha tática</button></sc-if>
       </div>
       <sc-if value="{{ waitSim }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#6B6862">{{ readyInfo }}</p></sc-if>
+      <sc-if value="{{ canForce }}" hint-placeholder-val="{{ false }}"><button onClick="{{ forceNext }}" style="min-height:48px;border:1.5px dashed #111;border-radius:2px;background:transparent;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:18px;text-transform:uppercase;cursor:pointer">Começar sem esperar quem falta</button></sc-if>
       <section style="background:#fff;border:1px solid #E3E0DA;border-radius:2px;overflow:hidden">
         <div style="display:grid;grid-template-columns:30px minmax(0,1fr) 26px 26px 26px 26px 38px 40px;gap:4px;padding:10px 10px;background:#C8102E;color:#fff;font-family:'Barlow Condensed';font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-align:center"><span>#</span><span style="text-align:left">Técnico</span><span>J</span><span>V</span><span>E</span><span>D</span><span>SG</span><span>PTS</span></div>
         <sc-for list="{{ table }}" as="r" hint-placeholder-count="4">
@@ -427,7 +428,7 @@ const genMatch=(hk,ak,ko,from=0,prev=[])=>{const dur=(ko?24:15)*60,P={h:power(hk
     end=t;ev.push({t:end,k:'fimp'});}
   return {ev,dur,end};};
 const G26={'Pepê':4,'Martin':4,'Ph':4,'Rabiot':4,'Holz':4,'Bebeto':4,'Borba':4,'Rey':4,'Toninho':2,'Rodi':2,'Levin':2,'Conceição':2,'Murilo':2,'Pi Guerra':2,'Lunardi':2,'Meira':2,'Bruno':2,'Meirinho':2,'Krieger':2};
-const ATR={'Pepê':[90,90,84],'Martin':[86,92,90],'Ph':[86,89,88],'Rabiot':[92,87,75],'Holz':[88,88,83],'André':[77,86,92],'Rodi':[85,91,75],'Conceição':[84,87,85],'Fred Tyska':[87,84,75],'Toninho':[82,87,87],'Trindade':[82,89,80],'Bebeto':[89,82,82],'Borba':[89,80,74],'Murilo':[89,84,89],'Guarda':[80,85,89],'Levin':[87,80,75],'Guiga':[85,85,80],'Rey':[87,84,80],'Jonas':[72,84,88],'Pi Guerra':[84,84,84],'Ph Laba':[84,86,75],'Jorge':[82,82,82],'Lunardi':[82,70,80],'Dudu Luzes':[79,83,79],'Enrico Fuentes':[70,73,85],'Bruno':[75,83,80],'Lubi':[82,82,70],'Rigo':[67,77,83],'Terra':[73,76,80],'Meirinho':[84,70,70],'Pedrinho':[70,78,78],'Cebola':[79,79,79],'Krieger':[84,74,72],'Luís':[79,79,79],'Pitt':[84,70,70],'Schi':[65,77,75],'Krupp':[70,76,75],'Perneta':[68,70,78],'Meira':[77,60,80],'Rafa':[75,74,76],'Fimous':[75,75,77],'Enrico':[60,62,78]};
+const ATR={'Pepê':[90,90,84],'Martin':[86,90,90],'Ph':[86,89,88],'Rabiot':[90,87,75],'Holz':[88,88,83],'André':[77,86,90],'Rodi':[85,88,75],'Conceição':[84,87,85],'Fred Tyska':[86,84,75],'Toninho':[82,87,87],'Trindade':[82,88,84],'Bebeto':[89,82,82],'Borba':[87,80,74],'Murilo':[87,85,88],'Guarda':[80,85,89],'Levin':[86,80,75],'Guiga':[85,85,80],'Rey':[86,85,83],'Jonas':[72,84,88],'Pi Guerra':[84,84,84],'Ph Laba':[84,84,75],'Jorge':[82,82,82],'Lunardi':[82,70,80],'Dudu Luzes':[79,83,79],'Enrico Fuentes':[70,73,81],'Bruno':[75,83,80],'Lubi':[82,82,70],'Rigo':[67,77,83],'Terra':[73,76,80],'Meirinho':[84,70,70],'Pedrinho':[70,78,78],'Cebola':[79,79,79],'Krieger':[84,74,72],'Luís':[79,79,79],'Pitt':[84,70,70],'Schi':[65,77,75],'Krupp':[70,76,75],'Perneta':[68,70,78],'Meira':[77,60,80],'Rafa':[75,74,76],'Fimous':[75,75,77],'Enrico':[60,62,78]};
 const RI={att:0,mid:1,def:2};
 const RT=(n,r)=>ATR[n]?ATR[n][RI[r]??0]:(OVR[n]||75);
 const AT=n=>ATR[n]?ATR[n][0]:(OVR[n]||75);
@@ -443,7 +444,7 @@ const POTES=[
 ];
 const FB={apiKey:"AIzaSyBC7HoTnJb7hFFHY37JIDNfKp7y1P3zyhs",authDomain:"supercoca-2027.firebaseapp.com",databaseURL:"https://supercoca-2027-default-rtdb.firebaseio.com",projectId:"supercoca-2027",storageBucket:"supercoca-2027.firebasestorage.app",messagingSenderId:"476155338258",appId:"1:476155338258:web:c2a4c4879747125fdb82cb"};
 const RED='#C8102E',GOLD='#C9A227',BLACK='#111111',WHITE='#FFFFFF';
-Object.assign(ATR,{'Echer':[89,90,80],'Iepsen':[84,94,91],'Tonetto':[91,90,81],'Joca':[88,88,80],'Bezinho':[89,89,80],'Gabi Costa':[86,85,79],'Paulo':[87,85,85],'Jehad':[70,72,78],'Cauã Kives':[67,63,75],'Lukaku':[76,70,79],'Toledo':[85,79,88],'Machaus':[77,85,80],'Lucas Juix':[75,84,86],'Pietro Concci':[75,83,82],'Tadielo':[74,81,84],'Pastl':[84,80,87],'Ico Freitas':[75,88,85],'Gabo':[70,68,71],'Enzo Caloy':[70,70,70],'Madke':[70,77,80],'Loli Fontanive':[77,72,70],'Marco':[80,75,79],'Sander':[60,65,72]});
+Object.assign(ATR,{'Echer':[89,89,80],'Iepsen':[84,92,91],'Tonetto':[91,90,81],'Joca':[88,88,80],'Bezinho':[89,89,80],'Gabi Costa':[86,85,79],'Paulo':[87,85,85],'Jehad':[70,72,78],'Cauã Kives':[67,63,75],'Lukaku':[76,70,79],'Toledo':[85,79,88],'Machaus':[77,85,80],'Lucas Juix':[75,84,86],'Pietro Concci':[75,83,82],'Tadielo':[74,81,84],'Pastl':[84,80,87],'Ico Freitas':[75,88,85],'Gabo':[70,68,71],'Enzo Caloy':[70,70,70],'Madke':[70,77,80],'Loli Fontanive':[77,72,70],'Marco':[80,75,79],'Sander':[60,65,72]});
 Object.assign(OVR,{'Fred TC':84,'Davi Copstein':85});
 const PAL=[['Independiente del Verde','#1E6B3A'],['Rosario Cempal','#1D3C8F'],['Organizados FC','#B3121B'],['Varzeados','#2449D8'],['Ônibus da Vitória','#2A1F6B'],['Ozempic FC','#1B3A7A'],['DM Tour FC','#C8102E'],['Só no Pelo FC','#1E4FA0'],['Chopeiros','#F2C94C'],['Trem Derrota','#2E9B3A']];
 const CR=i=>(location.pathname.endsWith('.dc.html')?'escudos/':'')+(i+1)+'.png';
@@ -491,12 +492,15 @@ class Component extends DCLogic {
     }).catch(()=>this.setState({err:'Sem conexão com o servidor.'}));
     this._tk=setInterval(()=>{const r=this.state.room;if(r&&r.phase==='leilao'){this.setState({t:this.now()});this.tryClose();if(r.host===this.me)this.botStep();}else if(r&&r.phase==='camp'){if(r.camp&&r.camp.live)this.setState({t:this.now()});this.tryCamp();}},250);
   }
-  componentWillUnmount(){this._dead=true;clearInterval(this._tk);clearInterval(this._rt);this.unl&&this.unl();}
+  componentWillUnmount(){this._dead=true;this.unp&&this.unp();clearInterval(this._tk);clearInterval(this._rt);this.unl&&this.unl();}
   now(){return Date.now()+(this.off||0);}
   R(p){return this.D.ref(this.db,'leilao/'+this.state.code+(p?'/'+p:''));}
   saveName(n){try{localStorage.setItem('lsc-name',n);}catch(e){}}
   listen(code){this.unl&&this.unl();this.setState({code});try{localStorage.setItem('lsc-room',code);}catch(e){}
-    this.unl=this.D.onValue(this.D.ref(this.db,'leilao/'+code),s=>{const v=s.val(),prev=this.state.room;this.setState({room:v});this.newStage(prev,v);});}
+    this.unl=this.D.onValue(this.D.ref(this.db,'leilao/'+code),s=>{const v=s.val(),prev=this.state.room;this.setState({room:v});this.newStage(prev,v);this.presence(code,v);});}
+  presence(code,v){const me=this.me,D=this.D;if(!v||!v.players||!v.players[me]||this._pres===code)return;this._pres=code;this.unp&&this.unp();const pr=D.ref(this.db,'leilao/'+code+'/players/'+me+'/on');
+    this.unp=D.onValue(D.ref(this.db,'.info/connected'),s=>{if(s.val()!==true)return;D.onDisconnect(pr).set(false).then(()=>D.set(pr,true)).catch(()=>{});});}
+  forceNext(){const r=this.state.room;if(!r||!r.camp)return;const up={};Object.keys(r.players).forEach(id=>{up[id]=true;});this.D.update(this.R('camp/ready'),up);}
   newStage(prev,v){const a=prev&&prev.camp&&prev.camp.live,b=v&&v.camp&&v.camp.live;if(b&&(!a||a.t0!==b.t0))this.setState({liveHide:false,liveSel:null,rep:null});}
   create(){const name=this.state.nameIn.trim();if(!name)return this.setState({err:'Digite seu nome.'});if(!this.db)return this.setState({err:'Conectando… tente de novo.'});
     this.saveName(name);const code=code5(),D=this.D;
@@ -569,8 +573,8 @@ class Component extends DCLogic {
           if(X.ko&&gh===ga){const sh=ev.filter(e=>e.k==='sgol'&&e.s==='h').length,sa=ev.filter(e=>e.k==='sgol'&&e.s==='a').length;pw=sh>sa?'h':'a';}
           y.camp.res={...(y.camp.res||{}),[g]:{h:X.h,a:X.a,gh,ga,pw,ev,end:X.end,ko:!!X.ko}};});
         y.camp.st=(y.camp.st||0)+1;y.camp.live=null;y.camp.ready=null;if(y.camp.st>=this.stagesOf(y).length)y.phase='fim';return y;}).catch(()=>{});return;}
-    const SG=this.stagesOf(r);if((c.st||0)>=SG.length)return;const ids=Object.keys(r.players),rd=c.ready||{};if(!ids.every(id=>r.players[id].bot||rd[id]))return;this._cp=Date.now();
-    this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='camp'||!y.camp||y.camp.live)return y;const rd2=y.camp.ready||{};if(!Object.keys(y.players).every(id=>y.players[id].bot||rd2[id]))return;
+    const SG=this.stagesOf(r);if((c.st||0)>=SG.length)return;const ids=Object.keys(r.players),rd=c.ready||{};if(!ids.every(id=>r.players[id].bot||r.players[id].on===false||rd[id]))return;this._cp=Date.now();
+    this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='camp'||!y.camp||y.camp.live)return y;const rd2=y.camp.ready||{};if(!Object.keys(y.players).every(id=>y.players[id].bot||y.players[id].on===false||rd2[id]))return;
       const st=this.stagesOf(y)[y.camp.st||0];if(!st)return;const pairs=this.pairsOf(y,st);this.setEngine(y);const games={};
       pairs.forEach(([h,a],j)=>{if(!h||!a)return;const m=genMatch(h,a,st.ko);games[st.key+'-'+j]={h,a,ko:!!st.ko,dur:st.ko?1440:900,ev:clone(m.ev),end:m.end};});
       if(st.ko)y.camp.ko={...(y.camp.ko||{}),[st.key]:pairs};y.camp.live={key:st.key,label:st.label,t0:this.now()+4000,games};return y;}).catch(()=>{});}
@@ -694,7 +698,7 @@ class Component extends DCLogic {
     V.showTac=r.phase==='formacao'||(r.phase==='camp'&&S.tacOpen);V.tacInCamp=r.phase==='camp';V.closeTac=()=>this.setState({tacOpen:false});V.openTac=()=>this.setState({tacOpen:true});
     V.canTac=r.phase==='camp'&&!S.tacOpen;
     V.readyLbl=M.ready?'Pronto ✓':'Estou pronto';V.readyBg=M.ready?'#1f9d55':BLACK;V.toggleReady=()=>this.D.set(this.R('players/'+me+'/ready'),!M.ready);
-    V.readyList=ids.map(id=>({...tm(id),st:P[id].ready?'Pronto':'Montando…',stc:P[id].ready?'#1f9d55':'#8A867E',sq:sqArr(P[id]).join(' · ')}));
+    V.readyList=ids.map(id=>{const p=P[id],pl=sqArr(p).map(n=>{const o=isGK(n)?(OVR[n]||80):((ATR[n]||[75,75,75])[RI[(p.role&&p.role[n])||freeLine(p,n)]]);return {n,o,ov:String(o),pos:isGK(n)?'GOL':{att:'ATA',mid:'MEI',def:'DEF'}[(p.role&&p.role[n])||freeLine(p,n)]};}).sort((a,b)=>b.o-a.o);const avg=pl.length?(pl.reduce((t,x)=>t+x.o,0)/pl.length):0;return {...tm(id),st:p.ready?'Pronto':'Montando…',stc:p.ready?'#1f9d55':'#8A867E',avg:avg.toFixed(1).replace('.',','),pl};});
     V.campLbl=ids.every(id=>P[id].ready)?'Começar campeonato':'Começar mesmo assim';V.startCamp=()=>this.startCamp();
     if(V.vCamp&&r.camp){const c=r.camp,res=c.res||{},SG=this.stagesOf(r),st=c.st||0,qn=N>=6?6:N>=4?4:2;
       V.table=this.table(r).map((x,i)=>({...tm(x.id),pos:String(i+1),j:String(x.j),v:String(x.v),e:String(x.e),d:String(x.d),sg:(x.gp-x.gc>0?'+':'')+(x.gp-x.gc),pts:String(x.pts),posBg:i<qn?RED:'#E3E0DA',posFg:i<qn?WHITE:'#6B6862',rowBg:x.id===me?'#FBF3D6':'transparent'}));
@@ -703,9 +707,9 @@ class Component extends DCLogic {
         const inR=new Set((pairs||[]).flat()),folga=!s.ko&&N%2?ids.filter(id=>!inR.has(id)).map(id=>P[id].name).join(''):'';
         const desc=pairs?'':s.key==='qf'?'3º × 6º e 4º × 5º':s.key==='sf'?(N>=6?'1º × vencedor de 4º×5º · 2º × vencedor de 3º×6º':'1º × 4º e 2º × 3º'):(N>=4?'Vencedores das semifinais':'1º × 2º');
         return {title:s.label,sub:i===st&&r.phase==='camp'?'Próxima':folga?'Folga: '+folga:'',games,desc,hasDesc:!!desc};});
-      const lv=c.live,rd=c.ready||{},hum=ids.filter(id=>!P[id].bot),iR=!!rd[me];
+      const lv=c.live,rd=c.ready||{},hum=ids.filter(id=>!P[id].bot&&P[id].on!==false),iR=!!rd[me];
       V.canSim=r.phase==='camp'&&!lv&&st<SG.length;V.nextLbl=st<SG.length?(iR?'Pronto ✓ · aguardando':'Estou pronto · '+SG[st].label):'';V.campReadyBg=iR?'#1f9d55':RED;
-      V.simStage=()=>this.D.set(this.R('camp/ready/'+me),iR?null:true);V.waitSim=V.canSim;
+      V.simStage=()=>this.D.set(this.R('camp/ready/'+me),iR?null:true);V.waitSim=V.canSim;V.canForce=V.canSim&&r.host===me&&hum.some(id=>!rd[id]);V.forceNext=()=>this.forceNext();
       const miss=hum.filter(id=>!rd[id]).map(id=>P[id].name);V.readyInfo='Prontos: '+(hum.length-miss.length)+' de '+hum.length+(miss.length?' · Aguardando: '+miss.join(', '):'')+'. Dá para mudar a tática antes e durante os jogos.';
       V.liveBack=!!lv&&!!S.liveHide;V.liveShow=()=>this.setState({liveHide:false});
       const gs={},ga={},gp={};Object.values(res).forEach(x=>{(x.ev||[]).forEach(e=>{if(e.k==='gol'){const k=(e.s==='h'?x.h:x.a);const g=gs[e.n]||(gs[e.n]={n:e.n,k,g:0,a:0});g.g++;if(e.as){const q=gs[e.as]||(gs[e.as]={n:e.as,k,g:0,a:0});q.a++;}}});
