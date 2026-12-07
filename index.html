@@ -436,7 +436,7 @@ const genMatch=(hk,ak,ko,from=0,prev=[])=>{const dur=(ko?24:15)*60,P={h:power(hk
     end=t;ev.push({t:end,k:'fimp'});}
   return {ev,dur,end};};
 const G26={'Pepê':4,'Martin':4,'Ph':4,'Rabiot':4,'Holz':4,'Bebeto':4,'Borba':4,'Rey':4,'Toninho':2,'Rodi':2,'Levin':2,'Conceição':2,'Murilo':2,'Pi Guerra':2,'Lunardi':2,'Meira':2,'Bruno':2,'Meirinho':2,'Krieger':2};
-const ATR={'Pepê':[90,90,84],'Martin':[86,90,90],'Ph':[86,89,88],'Rabiot':[90,87,75],'Holz':[88,88,83],'André':[77,86,90],'Rodi':[85,88,75],'Conceição':[84,87,85],'Fred Tyska':[86,84,75],'Toninho':[82,87,87],'Trindade':[82,88,84],'Bebeto':[89,82,82],'Borba':[87,80,74],'Murilo':[87,85,88],'Guarda':[80,85,89],'Levin':[86,80,75],'Guiga':[85,85,80],'Rey':[86,85,83],'Jonas':[72,84,88],'Pi Guerra':[84,84,84],'Ph Laba':[84,84,75],'Jorge':[82,82,82],'Lunardi':[82,70,80],'Dudu Luzes':[79,83,79],'Enrico Fuentes':[70,73,81],'Bruno':[75,83,80],'Lubi':[82,82,70],'Rigo':[67,77,83],'Terra':[73,76,80],'Meirinho':[84,70,70],'Pedrinho':[70,78,78],'Cebola':[79,79,79],'Krieger':[84,74,72],'Luís':[79,79,79],'Pitt':[84,70,70],'Schi':[65,77,75],'Krupp':[70,76,75],'Perneta':[68,70,78],'Meira':[77,60,80],'Rafa':[75,74,76],'Fimous':[75,75,77],'Enrico':[60,62,78]};
+const ATR={'Pepê':[90,90,84],'Martin':[86,90,90],'Ph':[86,89,88],'Rabiot':[90,87,75],'Holz':[89,88,83],'André':[77,86,90],'Rodi':[85,88,75],'Conceição':[84,87,85],'Fred Tyska':[85,83,78],'Toninho':[82,87,87],'Trindade':[82,88,84],'Bebeto':[87,85,82],'Borba':[85,80,74],'Murilo':[87,85,88],'Guarda':[80,85,89],'Levin':[85,80,75],'Guiga':[84,84,80],'Rey':[85,85,84],'Jonas':[72,85,87],'Pi Guerra':[84,84,84],'Ph Laba':[84,84,75],'Jorge':[82,82,82],'Lunardi':[82,70,80],'Dudu Luzes':[79,83,79],'Enrico Fuentes':[70,73,81],'Bruno':[75,83,80],'Lubi':[82,82,70],'Rigo':[67,77,83],'Terra':[73,76,80],'Meirinho':[81,76,70],'Pedrinho':[70,78,78],'Cebola':[81,81,81],'Krieger':[82,79,75],'Luís':[79,79,79],'Pitt':[82,70,70],'Schi':[65,77,75],'Krupp':[70,76,75],'Perneta':[68,70,78],'Meira':[77,60,80],'Rafa':[75,74,76],'Fimous':[75,75,77],'Enrico':[60,62,78]};
 const RI={att:0,mid:1,def:2};
 const RT=(n,r)=>ATR[n]?ATR[n][RI[r]??0]:(OVR[n]||75);
 const AT=n=>ATR[n]?ATR[n][0]:(OVR[n]||75);
@@ -452,7 +452,7 @@ const POTES=[
 ];
 const FB={apiKey:"AIzaSyBC7HoTnJb7hFFHY37JIDNfKp7y1P3zyhs",authDomain:"supercoca-2027.firebaseapp.com",databaseURL:"https://supercoca-2027-default-rtdb.firebaseio.com",projectId:"supercoca-2027",storageBucket:"supercoca-2027.firebasestorage.app",messagingSenderId:"476155338258",appId:"1:476155338258:web:c2a4c4879747125fdb82cb"};
 const RED='#C8102E',GOLD='#C9A227',BLACK='#111111',WHITE='#FFFFFF';
-Object.assign(ATR,{'Echer':[89,89,80],'Iepsen':[84,92,91],'Tonetto':[91,90,81],'Joca':[88,88,80],'Bezinho':[89,89,80],'Gabi Costa':[86,85,79],'Paulo':[87,85,85],'Jehad':[70,72,78],'Cauã Kives':[67,63,75],'Lukaku':[76,70,79],'Toledo':[85,79,88],'Machaus':[77,85,80],'Lucas Juix':[75,84,86],'Pietro Concci':[75,83,82],'Tadielo':[74,81,84],'Pastl':[84,80,87],'Ico Freitas':[75,88,85],'Gabo':[70,68,71],'Enzo Caloy':[70,70,70],'Madke':[70,77,80],'Loli Fontanive':[77,72,70],'Marco':[80,75,79],'Sander':[60,65,72]});
+Object.assign(ATR,{'Echer':[89,89,80],'Iepsen':[84,92,91],'Tonetto':[91,90,81],'Joca':[88,88,80],'Bezinho':[89,89,80],'Gabi Costa':[85,85,80],'Paulo':[87,85,85],'Jehad':[70,72,78],'Cauã Kives':[67,63,75],'Lukaku':[76,70,79],'Toledo':[85,79,87],'Machaus':[77,85,80],'Lucas Juix':[75,84,86],'Pietro Concci':[75,83,82],'Tadielo':[74,81,84],'Pastl':[84,80,87],'Ico Freitas':[75,88,85],'Gabo':[70,68,71],'Enzo Caloy':[70,70,70],'Madke':[70,77,80],'Loli Fontanive':[77,72,70],'Marco':[80,75,79],'Sander':[60,65,72]});
 Object.assign(OVR,{'Fred TC':84,'Davi Copstein':85});
 const PAL=[['Independiente del Verde','#1E6B3A'],['Rosario Cempal','#1D3C8F'],['Organizados FC','#B3121B'],['Varzeados','#2449D8'],['Ônibus da Vitória','#2A1F6B'],['Ozempic FC','#1B3A7A'],['DM Tour FC','#C8102E'],['Só no Pelo FC','#1E4FA0'],['Chopeiros','#F2C94C'],['Trem Derrota','#2E9B3A']];
 const CR=i=>(location.pathname.endsWith('.dc.html')?'escudos/':'')+(i+1)+'.png';
@@ -464,6 +464,8 @@ const STYLES=Object.keys(STY);
 const BID_T=6000;
 const POTN=Object.fromEntries(POTES.flatMap((p,i)=>p[2].map(x=>[x[0],i])));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const AVAIL={2:[20,4],3:[28,5],4:[34,6],5:[40,7],6:[45,8],7:[54,99],8:[62,99]};
+const pickAvail=n=>{const [l,g]=AVAIL[Math.min(8,Math.max(2,n))];return [...shuffle(POOL.filter(x=>!isGK(x))).slice(0,l),...shuffle(GKS).slice(0,g)];};
 const code5=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
 const sqArr=p=>p&&p.squad?Object.keys(p.squad):[];
 const needs=p=>{const s=sqArr(p),gk=s.filter(isGK).length;return {gk:gk===0,out:6-(s.length-gk),left:7-s.length};};
@@ -529,9 +531,9 @@ class Component extends DCLogic {
     if(navigator.share){navigator.share({title:'Leilão SuperCoca',text:'Entra no meu leilão da SuperCoca! Código '+this.state.code,url}).catch(()=>{});}
     else{try{navigator.clipboard.writeText(url);this.setState({shared:true});setTimeout(()=>this.setState({shared:false}),2000);}catch(e){}}}
   openLot(r,n){const ps=Object.values(r.players);const elig=ps.filter(p=>canTake(p,n)&&maxBid(p)>=1).length;return {n,bid:0,by:'',ends:this.now()+(elig?BID_T:1200),elig};}
-  startAuction(){const r=this.state.room;if(Object.keys(r.players).length<2)return;const queue=shuffle(POOL);
+  startAuction(){const r=this.state.room;if(Object.keys(r.players).length<2)return;const avail=pickAvail(Object.keys(r.players).length),queue=shuffle(avail);
     Object.keys(r.players).forEach(k=>{r.players[k].coins=100;r.players[k].squad=null;});
-    this.D.update(this.R(),{phase:'leilao',queue,idx:0,lot:this.openLot(r,queue[0]),log:null,re:null});}
+    this.D.update(this.R(),{phase:'leilao',avail,queue,idx:0,lot:this.openLot(r,queue[0]),log:null,re:null});}
   tryClose(){const r=this.state.room,L=r&&r.lot;if(!L||(L.sold?L.ends>this.now()-250:(L.ends>this.now()-250&&!allPassed(r))))return;if(this._cl&&Date.now()-this._cl<800)return;this._cl=Date.now();
     this.D.runTransaction(this.R(),x=>this.closeTx(x)).catch(()=>{});}
   closeTx(r){if(!r||r.phase!=='leilao'||!r.lot)return r;const L=r.lot;if(L.sold){if(L.ends>this.now()-250)return;const sp=r.players[L.by];if(sp&&!(sp.role&&sp.role[L.n]))sp.role={...(sp.role||{}),[L.n]:freeLine(sp,L.n)};return this.advance(r);}const ap=allPassed(r);if(L.ends>this.now()-250&&!ap)return;
@@ -542,14 +544,14 @@ class Component extends DCLogic {
     while(i<r.queue.length&&!ps.some(p=>canTake(p,r.queue[i])&&maxBid(p)>=1))i++;
     if(ps.every(p=>needs(p).left===0)||i>=r.queue.length){this.finishAuction(r);return r;}
     r.idx=i;r.lot=this.openLot(r,r.queue[i]);return r;}
-  finishAuction(r){const taken=new Set();Object.values(r.players).forEach(p=>sqArr(p).forEach(n=>taken.add(n)));let rem=shuffle(POOL.filter(n=>!taken.has(n)));
+  finishAuction(r){const taken=new Set();Object.values(r.players).forEach(p=>sqArr(p).forEach(n=>taken.add(n)));let rem=shuffle((r.avail||POOL).filter(n=>!taken.has(n)));
     Object.values(r.players).forEach(p=>{p.squad=p.squad||{};while(needs(p).gk){const i=rem.findIndex(isGK);if(i<0)break;p.squad[rem[i]]=0;rem.splice(i,1);}
       while(needs(p).out>0){const i=rem.findIndex(n=>!isGK(n));if(i<0)break;p.squad[rem[i]]=0;rem.splice(i,1);}
       p.role=p.role||{};sqArr(p).filter(n=>!isGK(n)&&!p.role[n]).forEach(n=>{p.role[n]=freeLine(p,n);});p.st='Equilibrado';p.ready=!!p.bot;});
     r.phase='formacao';r.lot=null;}
   bid(inc){const r=this.state.room,L=r&&r.lot,M=r.players[this.me];if(!L)return;const amt=(L.bid||0)+inc;if(amt>maxBid(M)||!canTake(M,L.n)||L.by===this.me)return;
     this.D.runTransaction(this.R('lot'),x=>{if(!x||x.n!==L.n||amt<=x.bid||x.sold||x.ends<this.now())return;return {...x,bid:amt,by:this.me,ends:Math.max(x.ends,this.now()+4000)};}).catch(()=>{});}
-  quickDraft(){this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='lobby'||Object.keys(y.players||{}).length<2)return y;Object.values(y.players).forEach(p=>{p.squad=null;p.role=null;p.coins=100;});this.finishAuction(y);return y;}).catch(()=>{});}
+  quickDraft(){this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='lobby'||Object.keys(y.players||{}).length<2)return y;Object.values(y.players).forEach(p=>{p.squad=null;p.role=null;p.coins=100;});y.avail=pickAvail(Object.keys(y.players).length);this.finishAuction(y);return y;}).catch(()=>{});}
   pickCrest(i){const me=this.me;this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='lobby'||!y.players||!y.players[me])return y;if(Object.entries(y.players).some(([id,p])=>id!==me&&p.color===i))return;y.players[me].color=i;return y;}).catch(()=>{});}
   addBot(){const D=this.D;D.runTransaction(this.R(),r=>{if(!r||r.phase!=='lobby')return r;const ps=Object.values(r.players||{});if(ps.length>=8)return;const used=ps.map(p=>p.color);const c=PAL.map((_,i)=>i).find(i=>!used.includes(i));
       const nb=ps.filter(p=>p.bot).length+1;r.players['bot'+Math.random().toString(36).slice(2,8)]={name:'Bot '+nb,color:c,order:ps.reduce((m,p)=>Math.max(m,p.order),-1)+1,coins:100,bot:true};return r;}).catch(()=>{});}
