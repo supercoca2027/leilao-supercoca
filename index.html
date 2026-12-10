@@ -324,9 +324,9 @@ button:disabled{cursor:default}
           <div style="position:absolute;left:0;top:41%;width:1.6%;height:18%;background:#fff"></div>
           <div style="position:absolute;right:0;top:41%;width:1.6%;height:18%;background:#fff"></div>
           <sc-for list="{{ rDots }}" as="d" hint-placeholder-count="14">
-            <div style="position:absolute;left:{{ d.x }};top:{{ d.y }};transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none">
+            <div style="position:absolute;left:{{ d.x }};top:{{ d.y }};transform:translate(-50%,-50%);display:flex;flex-direction:{{ d.dir }};align-items:center;gap:1px;pointer-events:none">
               <span style="width:clamp(14px,4.2vw,26px);height:clamp(14px,4.2vw,26px);border-radius:50%;border:2px solid #111;background:{{ d.c }};box-shadow:0 2px 4px rgba(0,0,0,0.35)"></span>
-              <span style="font-size:clamp(8px,2.3vw,11px);font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,0.9)">{{ d.n }}</span>
+              <span style="max-width:clamp(38px,11vw,84px);overflow:hidden;text-overflow:ellipsis;font-size:clamp(8px,2.3vw,11px);font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,0.9)">{{ d.n }}</span>
             </div>
           </sc-for>
           <div style="position:absolute;left:{{ rBallX }};top:{{ rBallY }};width:16px;height:16px;border-radius:50%;border:1.5px solid #111;transform:translate(-50%,-50%);transition:left 0.6s ease,top 0.6s ease;box-shadow:0 2px 5px rgba(0,0,0,0.6);z-index:2;background:radial-gradient(circle at 50% 50%,#111 0 24%,transparent 26%),radial-gradient(circle at 50% 0%,#111 0 14%,transparent 16%),radial-gradient(circle at 0% 62%,#111 0 14%,transparent 16%),radial-gradient(circle at 100% 62%,#111 0 14%,transparent 16%),radial-gradient(circle at 25% 100%,#111 0 12%,transparent 14%),radial-gradient(circle at 75% 100%,#111 0 12%,transparent 14%),#fff"></div>
@@ -735,8 +735,8 @@ class Component extends DCLogic {
     if(f&&f.s){const g=f.k==='gol'||f.k==='sgol',pk=f.k==='pen'||f.pen||f.k==='sgol'||f.k==='sdef';bx=f.s==='h'?(g?97:pk?86:88):(g?3:pk?14:12);by=g||pk?50:f.k==='fora'?(f.t%2?8:92):hy(f.t);}
     const banner=f&&f.k==='gol';
     const rowsOf=id=>{const p=P[id],out=sqArr(p).filter(n=>!isGK(n)),ro=n=>(p.role&&p.role[n])||best(n);return ['def','mid','att'].map(x=>out.filter(n=>ro(n)===x)).filter(x=>x.length);};
-    const dots=(id,side)=>{const R=rowsOf(id),col=PAL[P[id].color][1],o=[];R.forEach((row,i)=>row.forEach((n,j)=>{const x=15+i*(27/Math.max(1,R.length-1));o.push({n,x:(side==='h'?x:100-x)+'%',y:((j+1)/(row.length+1)*100)+'%',c:col});}));
-      o.push({n:sqArr(P[id]).find(isGK)||'',x:side==='h'?'5%':'95%',y:'50%',c:'#F2C94C'});return o;};
+    const dots=(id,side)=>{const R=rowsOf(id),col=PAL[P[id].color][1],o=[];R.forEach((row,i)=>row.forEach((n,j)=>{const x=13+i*(31/Math.max(1,R.length-1));o.push({n,x:(side==='h'?x:100-x)+'%',y:((j+1)/(row.length+1)*100)+'%',c:col,dir:i%2?'column-reverse':'column'});}));
+      o.push({n:sqArr(P[id]).find(isGK)||'',x:side==='h'?'5%':'95%',y:'50%',c:'#F2C94C',dir:'column',gk:true});return o;};
     return {...SV,rNarOn:narOn,rPrOn:!narOn&&SV.rHasPr,rNarTxt:narOn?txt(lst):'',rNarTag:ntg,rNarTb:lst?TAG[lst.k][1]:RED,rNarTf:lst?TAG[lst.k][2]:WHITE,rNarBd:narOn&&lst.s?T[lst.s].color:'#1A1A1A',repOn:true,rHn:T.h.name,rAn:T.a.name,rHc:T.h.color,rHcr:T.h.crest,rAcr:T.a.crest,rAc:T.a.color,rH:String(cnt('gol','h')),rA:String(cnt('gol','a')),
       rPens:shoot,rPenTxt:'Pênaltis '+cnt('sgol','h')+' – '+cnt('sgol','a'),
       rClock:done?'Encerrado':shoot?'Pênaltis':String(Math.floor(c/60)).padStart(2,'0')+':'+String(Math.floor(c%60)).padStart(2,'0'),
