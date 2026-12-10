@@ -309,6 +309,13 @@ button:disabled{cursor:default}
           <span style="display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:1;font-variant-numeric:tabular-nums">{{ rH }} – {{ rA }}</span><span style="font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:0.1em;color:#F2C94C">{{ rClock }}</span></span>
           <span style="display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase"><span style="width:30px;height:30px;flex-shrink:0;display:inline-block;background-image:url({{ rAcr }});background-size:contain;background-repeat:no-repeat;background-position:center"></span>{{ rAn }}</span>
         </div>
+        <sc-if value="{{ rHasPr }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#1A1A1A">
+            <span style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.75);text-align:center">Probabilidade antes do jogo</span>
+            <div style="display:flex;gap:2px;height:10px"><span style="width:{{ rPrHw }};background:{{ rHc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35);border-radius:2px 0 0 2px"></span><span style="width:{{ rPrDw }};background:#8A867E"></span><span style="width:{{ rPrAw }};background:{{ rAc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35);border-radius:0 2px 2px 0"></span></div>
+            <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:13px;font-weight:700"><span>{{ rHn }} {{ rPrH }}</span><span style="color:rgba(255,255,255,0.8)">{{ rPrDl }} {{ rPrD }}</span><span style="text-align:right">{{ rPrA }} {{ rAn }}</span></div>
+          </div>
+        </sc-if>
         <sc-if value="{{ rPens }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:20px;color:#F2C94C;text-transform:uppercase">{{ rPenTxt }}</div></sc-if>
         <div style="position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:5/3;border-radius:6px;border:3px solid rgba(255,255,255,0.75);overflow:hidden;background:repeating-linear-gradient(90deg,#2F8A4E 0 10%,#2A7C46 10% 20%)">
           <div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.45)"></div>
@@ -333,6 +340,15 @@ button:disabled{cursor:default}
               </div>
             </div>
           </sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;padding:12px;background:#1A1A1A">
+          <span style="font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.12em;text-transform:uppercase;color:#F2C94C;text-align:center">Estatísticas</span>
+          <sc-for list="{{ rStats }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:baseline"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:19px">{{ s.h }}</span><span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.8)">{{ s.l }}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:19px;text-align:right">{{ s.a }}</span></div>
+              <div style="display:flex;gap:2px;height:6px"><span style="width:{{ s.hw }};background:{{ rHc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35);border-radius:2px 0 0 2px"></span><span style="width:{{ s.aw }};background:{{ rAc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35);border-radius:0 2px 2px 0"></span></div>
+            </div>
+          </sc-for>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <sc-if value="{{ rRunning }}" hint-placeholder-val="{{ true }}">
@@ -380,7 +396,7 @@ const roleOf=(k,n)=>FORM[k]&&FORM[k].role&&FORM[k].role[n]?FORM[k].role[n]:'gk';
 const power=k=>{const W={def:[0.3,1],mid:[0.7,0.6],att:[1,0.2]},c={def:0,mid:0,att:0};let a=0,aw=0,d=0,dw=0,m=0,o=0;const ps=FM(k).rows.flat();
   let td=0,ta=0;ps.forEach(n=>{const r=roleOf(k,n),w=W[r],v=RT(n,r);c[r]++;o+=v;a+=v*w[0];aw+=w[0];d+=v*w[1];dw+=w[1];if(r==='mid')m+=v;if(r==='def')td=Math.max(td,v);if(r==='att')ta=Math.max(ta,v);});
   const ctl=c.mid?m/c.mid+1.2*(c.mid-2.5):70;
-  return {atk:a/aw+1.5*(c.att-1.5)+0.5*(c.mid-2)+Math.max(0,ta-85)*0.3,def:d/dw+1.5*(c.def-2)+0.5*(c.mid-2)+Math.max(0,td-84)*0.45,ctl,gk:OVR[TEAMS[k].p[6]]||80,ovr:o/ps.length};};
+  return {atk:a/aw+1.5*(c.att-1.5)+0.5*(c.mid-2)+Math.max(0,ta-85)*0.3,def:d/dw+1.5*(c.def-2)+0.5*(c.mid-2)+Math.max(0,td-84)*0.45,ctl,gk:OVR[TEAMS[k].p[6]]||80,ovr:o/ps.length,ta,td};};
 const base=()=>{if(BASE===null){const sv=MY;MY=null;const ks=Object.keys(TEAMS);let t=0;ks.forEach(k=>{const p=power(k);t+=p.atk-(0.6*p.def+0.4*p.gk);});BASE=t/ks.length;MY=sv;}return BASE;};
 const poisson=l=>{let L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random();}while(p>L);return k-1;};
 const simMatch=(hk,ak,ko)=>{const H=power(hk),A=power(ak),sh=STY[FM(hk).st],sa=STY[FM(ak).st];
@@ -399,31 +415,36 @@ const genDef=k=>{const RD={def:3.2,mid:1.6,att:0.5};const o={};TEAMS[k].p.slice(
 const DEC={'Martin':1,'Pepê':1,'Rodi':1,'Rey':1,'Rabiot':1,'Pi Guerra':1,'Pitt':1,'Krieger':1};
 let LG=null;
 const XGB=(X,Y)=>{const L=lg();return 1.42*Math.exp(0.024*(X.atk-L.atk)-0.024*(Y.def-L.def)-0.018*(Y.gk-L.gk)+0.012*(X.ctl-Y.ctl));};
-const lg=()=>{if(!LG){const sv=MY;MY=null;const ks=Object.keys(TEAMS),ps=ks.map(power);MY=sv;const av=f=>ps.reduce((x,p)=>x+p[f],0)/ps.length;LG={atk:av('atk'),def:av('def'),ctl:av('ctl'),gk:av('gk')};}return LG;};
-const styMul=(X,sx,Y,sy)=>{const L=lg(),E=Math.exp;let o=1,c=1;
-  if(sx==='Ofensivo')o=1.3*E(0.035*(X.atk-L.atk));
-  else if(sx==='Defensivo')o=0.7;
-  else if(sx==='Contra-ataque')o=0.92*E(0.035*(X.atk-L.atk))*(Y.ovr>X.ovr?1.3:1);
-  else if(sx==='Posse de bola')o=0.9*E(0.035*(X.ctl-L.ctl));
-  if(sy==='Ofensivo')c=1.25;
-  else if(sy==='Defensivo')c=0.65*E(-0.035*(Y.def-L.def));
-  else if(sy==='Contra-ataque')c=0.9;
-  else if(sy==='Posse de bola')c=0.9*E(-0.035*(Y.ctl-L.ctl));
-  const v=o*c;return v>1.6?1.6+(v-1.6)*0.4:v;};
+const lg=()=>{if(!LG){const sv=MY;MY=null;const ks=Object.keys(TEAMS),ps=ks.map(power);MY=sv;const av=f=>ps.reduce((x,p)=>x+p[f],0)/ps.length;LG={atk:av('atk'),def:av('def'),ctl:av('ctl'),gk:av('gk'),ta:av('ta'),td:av('td')};}return LG;};
+const SQ={'Ofensivo':0.92,'Defensivo':1.05,'Contra-ataque':1.3,'Posse de bola':0.88,'Equilibrado':1};
+const SB={'Ofensivo':[1.18,1.18],'Defensivo':[0.72,0.72],'Contra-ataque':[0.95,0.9],'Posse de bola':[1,0.9],'Equilibrado':[1,1]};
+const MU={'Ofensivo':{'Defensivo':1.15,'Contra-ataque':0.92},'Defensivo':{'Ofensivo':0.92},'Contra-ataque':{'Ofensivo':1.15,'Posse de bola':1.12,'Defensivo':0.85},'Posse de bola':{'Defensivo':1.12,'Equilibrado':1.06,'Contra-ataque':0.94}};
+const zz=(X,f)=>{const L=lg();return Math.max(-1.5,Math.min(1.5,((X[f]||0)-L[f])/4));};
+const fitOf=(X,s)=>s==='Ofensivo'?0.7*zz(X,'atk')+0.3*zz(X,'ta'):s==='Defensivo'?0.6*zz(X,'def')+0.4*zz(X,'gk'):s==='Contra-ataque'?0.45*zz(X,'def')+0.55*zz(X,'ta'):s==='Posse de bola'?zz(X,'ctl'):0;
+const styMul=(X,sx,Y,sy)=>{const bx=SB[sx]||[1,1],by=SB[sy]||[1,1],fx=fitOf(X,sx),fy=fitOf(Y,sy);
+  let o=bx[0]*(1+0.12*fx),c=by[1]*(1-0.08*fy);if(sy==='Ofensivo')c*=1+0.06*Math.max(0,-zz(Y,'def'));
+  const v=o*c*((MU[sx]||{})[sy]||1);return v>1.6?1.6+(v-1.6)*0.4:v;};
+const PS={'Posse de bola':9,'Ofensivo':4,'Equilibrado':0,'Contra-ataque':-7,'Defensivo':-8};
+const posOf=(H,sh,A,sa)=>{const p=50+1.1*(H.ctl-A.ctl)+(PS[sh]||0)-(PS[sa]||0)+(sh==='Posse de bola'?3*fitOf(H,sh):0)-(sa==='Posse de bola'?3*fitOf(A,sa):0);return Math.round(Math.max(28,Math.min(72,p)));};
+const winProb=(hk,ak,ko,n=500)=>{let w=0,d=0,l=0;for(let i=0;i<n;i++){const ev=genMatch(hk,ak,ko).ev,gh=ev.filter(e=>e.k==='gol'&&e.s==='h').length,ga=ev.filter(e=>e.k==='gol'&&e.s==='a').length;if(gh>ga)w++;else if(gh<ga)l++;else d++;}return [w/n,d/n,l/n];};
 const genMatch=(hk,ak,ko,from=0,prev=[])=>{const dur=(ko?24:15)*60,P={h:power(hk),a:power(ak)},K={h:hk,a:ak},st={h:FM(hk).st,a:FM(ak).st};
   const xg=(x,y)=>{let l=XGB(P[x],P[y])*styMul(P[x],st[x],P[y],st[y]);l=l>2.6?2.6+(l-2.6)*0.35:l;return l*(ko?1.5:1);};
   const RW={att:3,mid:1.8,def:0.7,gk:0.03};
   const pick=(k,t)=>{const late=t>dur*0.66;const ps=TEAMS[k].p.map(n=>[n,Math.max(1,AT(n)-60)*RW[roleOf(k,n)]*(1+0.22*(G26[n]||0))*(DEC[n]?(late?2:1.15):1)]);let r=Math.random()*ps.reduce((x,p)=>x+p[1],0);for(const p of ps){r-=p[1];if(r<=0)return p[0];}return ps[0][0];};
-  const PLAY=['gol','pen','pdef','def','fora','trave'];
+  const PLAY=['gol','pen','pdef','def','fora','trave','ini','esc','falta','imp','cart','var'];
   const ev=prev.filter(e=>PLAY.includes(e.k)&&(e.t<=from||(e.pen&&e.t-25<=from)));
-  const lam={h:xg('h','a')*2.8/dur,a:xg('a','h')*2.8/dur},sc={h:ev.filter(e=>e.k==='gol'&&e.s==='h').length,a:ev.filter(e=>e.k==='gol'&&e.s==='a').length},STEP=10;
+  if(!from)ev.push({t:1,k:'ini',sh:st.h,sa:st.a});
+  const lam={h:xg('h','a')*2.8/dur/(SQ[st.h]||1),a:xg('a','h')*2.8/dur/(SQ[st.a]||1)},sc={h:ev.filter(e=>e.k==='gol'&&e.s==='h').length,a:ev.filter(e=>e.k==='gol'&&e.s==='a').length},STEP=10;
   for(let t0=from+15;t0<dur-15;t0+=STEP){for(const x of ['h','a']){const y=x==='h'?'a':'h',late=t0>dur*0.6,diff=sc[x]-sc[y];
     const m=late&&diff<0?(diff<-1?1.25:1.45):late&&diff>0?0.8:1;
+    const rq=Math.random(),tq=t0+Math.floor(Math.random()*STEP);
+    if(rq<0.02)ev.push({t:tq,s:x,k:'esc',n:pick(K[x],tq)});else if(rq<0.033)ev.push({t:tq,s:x,k:'falta',n:pick(K[x],tq)});else if(rq<0.039)ev.push({t:tq,s:x,k:'imp',n:pick(K[x],tq)});
+    else if(rq<0.043){const dp=TEAMS[K[y]].p.slice(0,6),cn=dp[Math.floor(Math.random()*dp.length)];if(!ev.some(q=>q.k==='cart'&&q.n===cn))ev.push({t:tq,s:y,k:'cart',n:cn});}
     if(Math.random()>=lam[x]*STEP*m)continue;
     const t=t0+Math.floor(Math.random()*STEP),gk=TEAMS[K[y]].p[6],go=OVR[gk]||80,sh=pick(K[x],t),so=RT(sh,roleOf(K[x],sh));
-    if(Math.random()<0.07){const tk=pkTaker(K[x]);const ok=Math.random()<0.8-(go-83)*0.015-pkSave(gk)+(AT(tk)-85)*0.01+(DEC[tk]&&t>dur*0.66?0.07:0);ev.push({t,s:x,k:'pen',n:tk,gk});ev.push({t:t+25,s:x,k:ok?'gol':'pdef',n:tk,gk,pen:true});if(ok)sc[x]++;continue;}
-    const pg=Math.min(0.65,Math.max(0.15,(1/2.8)*(1+(so-go)*0.03)+(DEC[sh]&&t>dur*0.66?0.1:0))),r=Math.random();
-    if(r<pg){ev.push({t,s:x,k:'gol',n:sh,gk,as:Math.random()<0.8?pickAs(K[x],sh):null});sc[x]++;}else{const q=Math.random();ev.push({t,s:x,k:q<0.45?'def':q<0.87?'fora':'trave',n:sh,gk});}}}
+    if(Math.random()<0.07){const tk=pkTaker(K[x]);const ok=Math.random()<0.8-(go-83)*0.015-pkSave(gk)+(AT(tk)-85)*0.01+(DEC[tk]&&t>dur*0.66?0.07:0);ev.push({t,s:x,k:'pen',n:tk,gk});ev.push({t:t+25,s:x,k:ok?'gol':'pdef',n:tk,gk,pen:true,xg:0.78});if(ok)sc[x]++;continue;}
+    const pg=Math.min(0.8,Math.max(0.15,((1/2.8)*(1+(so-go)*0.03)+(DEC[sh]&&t>dur*0.66?0.1:0))*(SQ[st[x]]||1))),r=Math.random(),xq=Math.round(pg*100)/100;
+    if(r<pg){const gq=Math.random(),tp=gq<0.07?'falta':gq<0.13?'longe':gq<0.15?'bici':gq<0.19?'voleio':gq<0.22?'cobertura':gq<0.26?'drible':gq<0.36?'cabeca':null;ev.push({t,s:x,k:'gol',n:sh,gk,xg:xq,tp,as:tp==='falta'||tp==='drible'?null:Math.random()<0.8?pickAs(K[x],sh):null});sc[x]++;}else{const q=Math.random();ev.push({t,s:x,k:q<0.45?'def':q<0.87?'fora':'trave',n:sh,gk,xg:xq});}}}
   ev.sort((p,q)=>p.t-q.t);
   if(ko)ev.push({t:720,k:'int'});
   ev.push({t:dur,k:'fim'});ev.sort((p,q)=>p.t-q.t);
@@ -434,7 +455,7 @@ const genMatch=(hk,ak,ko,from=0,prev=[])=>{const dur=(ko?24:15)*60,P={h:power(hk
     while(true){for(const x of ['h','a']){const y=x==='h'?'a':'h',gk=TEAMS[K[y]].p[6],n=tk[x][i%6];const ok=Math.random()<0.76-((OVR[gk]||80)-83)*0.015-pkSave(gk)+(AT(n)-80)*0.005+(DEC[n]?0.07:0);if(ok)sc[x]++;ev.push({t,s:x,k:ok?'sgol':'sdef',n,gk});t+=18;}
       i++;if(i>=5&&sc.h!==sc.a)break;if(i<5){const rem=5-i;if(sc.h>sc.a+rem||sc.a>sc.h+rem)break;}}
     end=t;ev.push({t:end,k:'fimp'});}
-  return {ev,dur,end};};
+  return {ev,dur,end,pos:posOf(P.h,st.h,P.a,st.a)};};
 const G26={'Pepê':4,'Martin':4,'Ph':4,'Rabiot':4,'Holz':4,'Bebeto':4,'Borba':4,'Rey':4,'Toninho':2,'Rodi':2,'Levin':2,'Conceição':2,'Murilo':2,'Pi Guerra':2,'Lunardi':2,'Meira':2,'Bruno':2,'Meirinho':2,'Krieger':2};
 const ATR={'Pepê':[90,90,84],'Martin':[86,90,90],'Ph':[86,89,88],'Rabiot':[90,87,75],'Holz':[89,88,83],'André':[77,86,90],'Rodi':[85,88,75],'Conceição':[84,87,85],'Fred Tyska':[85,83,78],'Toninho':[82,87,87],'Trindade':[82,88,84],'Bebeto':[87,85,82],'Borba':[85,80,74],'Murilo':[87,85,88],'Guarda':[80,85,86],'Levin':[85,80,75],'Guiga':[84,84,80],'Rey':[85,85,84],'Jonas':[72,85,87],'Pi Guerra':[84,84,84],'Ph Laba':[84,84,75],'Jorge':[82,82,82],'Lunardi':[82,70,80],'Dudu Luzes':[79,83,79],'Enrico Fuentes':[70,73,81],'Bruno':[75,83,80],'Lubi':[82,82,70],'Rigo':[67,77,83],'Terra':[73,76,80],'Meirinho':[81,76,70],'Pedrinho':[70,78,78],'Cebola':[81,81,81],'Krieger':[82,79,75],'Luís':[79,79,79],'Pitt':[82,70,70],'Schi':[65,77,75],'Krupp':[70,76,75],'Perneta':[68,70,78],'Meira':[77,60,80],'Rafa':[75,74,76],'Fimous':[75,75,77],'Enrico':[60,62,78]};
 const RI={att:0,mid:1,def:2};
@@ -480,7 +501,7 @@ const LIGHT=c=>c==='#F2C94C'||c==='#FFFFFF';
 const maxBid=p=>{const q=needs(p);return (p.coins||0)-Math.max(0,q.left-1);};
 const defRole=p=>{const out=sqArr(p).filter(n=>!isGK(n));const byD=[...out].sort((a,b)=>ATR[b][2]-ATR[a][2]);const d=byD.slice(0,2);const rest=out.filter(n=>!d.includes(n)).sort((a,b)=>ATR[b][0]-ATR[a][0]);const o={};out.forEach(n=>o[n]=d.includes(n)?'def':n===rest[0]?'att':'mid');return o;};
 const schedule=ids=>{const t=[...ids];if(t.length%2)t.push(null);const n=t.length,R=[];for(let r=0;r<n-1;r++){const m=[];for(let i=0;i<n/2;i++){const a=t[i],b=t[n-1-i];if(a&&b)m.push(r%2?[b,a]:[a,b]);}R.push(m);t.splice(1,0,t.pop());}return R;};
-const HOLD={gol:3200,sgol:1300,sdef:1300,pen:1600,pdef:2000,trave:1300,def:1100,fora:1000,int:1500,disp:1600,fim:800,fimp:800};
+const HOLD={ini:1400,esc:450,falta:500,imp:500,cart:700,var:1800,gol:3200,sgol:1300,sdef:1300,pen:1600,pdef:2000,trave:1300,def:1100,fora:1000,int:1500,disp:1600,fim:800,fimp:800};
 const MSS=25;
 const simClock=(ev,end,ms)=>{const E=[...ev].sort((a,b)=>a.t-b.t);let cur=0;for(const e of E){const dt=(e.t-cur)*MSS;if(ms<dt)return {c:cur+ms/MSS,focus:null};ms-=dt;cur=e.t;const h=HOLD[e.k]||900;if(ms<h)return {c:cur,focus:e};ms-=h;}return {c:Math.min(end,cur+ms/MSS),focus:null,done:true};};
 const totalMs=(ev,end)=>{const E=[...ev].sort((a,b)=>a.t-b.t);let cur=0,ms=0;E.forEach(e=>{ms+=(e.t-cur)*MSS+(HOLD[e.k]||900);cur=e.t;});return ms+Math.max(0,end-cur)*MSS;};
@@ -574,18 +595,18 @@ class Component extends DCLogic {
     const gid=Object.keys(lv.games).find(g=>lv.games[g].h===me||lv.games[g].a===me);if(!gid)return;const X=lv.games[gid];const q=simClock(X.ev||[],X.end,Math.max(0,el));if(q.c>=X.dur-20)return;
     const P=clone(r.players),M=P[me];if(ch.role)M.role={...(M.role||{}),...ch.role};if(ch.st)M.st=ch.st;this.setEngine({players:P});
     const from=el<=0?0:Math.floor(q.c)+3;const m=genMatch(X.h,X.a,X.ko,from,from?(X.ev||[]):[]);
-    this.D.update(this.R('camp/live/games/'+gid),{ev:clone(m.ev),end:m.end});}
+    this.D.update(this.R('camp/live/games/'+gid),{ev:clone(m.ev),end:m.end,pz:[...(X.pz||[]).filter(z=>z[0]<from),[from,m.pos]]});}
   tryCamp(){const r=this.state.room,c=r&&r.camp;if(!c||this._cp&&Date.now()-this._cp<1500)return;const now=this.now();
     if(c.live){const lv=c.live,mx=Math.max(0,...Object.values(lv.games||{}).map(X=>totalMs(X.ev||[],X.end)));if(now-lv.t0<mx+3000)return;this._cp=Date.now();
       this.D.runTransaction(this.R(),y=>{if(!y||!y.camp||!y.camp.live||y.camp.live.t0!==lv.t0)return y;
         Object.entries(y.camp.live.games||{}).forEach(([g,X])=>{const ev=X.ev||[],gh=ev.filter(e=>e.k==='gol'&&e.s==='h').length,ga=ev.filter(e=>e.k==='gol'&&e.s==='a').length;let pw='';
           if(X.ko&&gh===ga){const sh=ev.filter(e=>e.k==='sgol'&&e.s==='h').length,sa=ev.filter(e=>e.k==='sgol'&&e.s==='a').length;pw=sh>sa?'h':'a';}
-          y.camp.res={...(y.camp.res||{}),[g]:{h:X.h,a:X.a,gh,ga,pw,ev,end:X.end,ko:!!X.ko}};});
+          y.camp.res={...(y.camp.res||{}),[g]:{h:X.h,a:X.a,gh,ga,pw,ev,end:X.end,ko:!!X.ko,dur:X.dur||null,pz:X.pz||null,pr:X.pr||null}};});
         y.camp.st=(y.camp.st||0)+1;y.camp.live=null;y.camp.ready=null;if(y.camp.st>=this.stagesOf(y).length)y.phase='fim';return y;}).catch(()=>{});return;}
     const SG=this.stagesOf(r);if((c.st||0)>=SG.length)return;const ids=Object.keys(r.players),rd=c.ready||{};if(!ids.every(id=>r.players[id].bot||r.players[id].on===false||rd[id]))return;this._cp=Date.now();
     this.D.runTransaction(this.R(),y=>{if(!y||y.phase!=='camp'||!y.camp||y.camp.live)return y;const rd2=y.camp.ready||{};if(!Object.keys(y.players).every(id=>y.players[id].bot||y.players[id].on===false||rd2[id]))return;
       const st=this.stagesOf(y)[y.camp.st||0];if(!st)return;const pairs=this.pairsOf(y,st);this.setEngine(y);const games={};
-      pairs.forEach(([h,a],j)=>{if(!h||!a)return;const m=genMatch(h,a,st.ko);games[st.key+'-'+j]={h,a,ko:!!st.ko,dur:st.ko?1440:900,ev:clone(m.ev),end:m.end};});
+      pairs.forEach(([h,a],j)=>{if(!h||!a)return;const m=genMatch(h,a,st.ko);games[st.key+'-'+j]={h,a,ko:!!st.ko,dur:st.ko?1440:900,ev:clone(m.ev),end:m.end,pz:[[0,m.pos]],pr:winProb(h,a,st.ko)};});
       if(st.ko)y.camp.ko={...(y.camp.ko||{}),[st.key]:pairs};y.camp.live={key:st.key,label:st.label,t0:this.now()+4000,games};return y;}).catch(()=>{});}
   startCamp(){const r=this.state.room,ids=Object.keys(r.players).sort((a,b)=>r.players[a].order-r.players[b].order);
     this.D.update(this.R(),{phase:'camp',camp:{rounds:schedule(shuffle(ids)),st:0}});}
@@ -612,7 +633,7 @@ class Component extends DCLogic {
     const st=S[i],pairs=this.pairsOf(r,st);this.setEngine(r);const up={};
     pairs.forEach(([h,a],j)=>{const m=genMatch(h,a,st.ko);const ev=JSON.parse(JSON.stringify(m.ev));const gh=ev.filter(e=>e.k==='gol'&&e.s==='h').length,ga=ev.filter(e=>e.k==='gol'&&e.s==='a').length;
       let pw='';if(st.ko&&gh===ga){const sh=ev.filter(e=>e.k==='sgol'&&e.s==='h').length,sa=ev.filter(e=>e.k==='sgol'&&e.s==='a').length;pw=sh>sa?'h':'a';}
-      up['camp/res/'+st.key+'-'+j]={h,a,gh,ga,pw,ev,end:m.end,ko:st.ko};});
+      up['camp/res/'+st.key+'-'+j]={h,a,gh,ga,pw,ev,end:m.end,ko:st.ko,dur:st.ko?1440:900,pz:[[0,m.pos]],pr:winProb(h,a,st.ko)};});
     if(st.ko)up['camp/ko/'+st.key]=pairs;up['camp/st']=i+1;if(i+1>=S.length)up.phase='fim';
     this.D.update(this.R(),up).finally(()=>{this._simming=false;});}
   watch(gid){clearInterval(this._rt);const x=(((this.state.room||{}).camp||{}).res||{})[gid];if(!x)return;
@@ -630,33 +651,95 @@ class Component extends DCLogic {
     return {...this.matchView(r,X,q.c,q.focus,1),repOn:true,rIsLive:true,rRunning:false,rTabs:tabs,rStageLbl:lv.label+' · ao vivo',rHasCd:el<0,rCountdown:'Começa em '+Math.max(1,Math.ceil(-el/1000)),
       rTac:mine&&q.c<X.dur-20,rCloseLbl:'Ver tabela',rClose:()=>this.setState({liveHide:true})};}
   repVals(r){const L=this.state.rep,X=L&&(((r.camp||{}).res)||{})[L.gid];if(!X)return {repOn:false,rIsLive:false,rTac:false,rHasCd:false};return {...this.matchView(r,X,L.clock,L.focus,L.speed),rIsLive:false,rTac:false,rHasCd:false,rCloseLbl:'Voltar'};}
+  statsView(X,shown,c){const dur=X.dur||(X.ko?1440:900),cc=Math.min(c,dur),SH=['gol','def','fora','trave','pdef'];
+    const st=x=>{const s=shown.filter(e=>e.s===x&&SH.includes(e.k));return {n:s.length,on:s.filter(e=>e.k!=='fora'&&e.k!=='trave').length,xg:s.reduce((t,e)=>t+(e.xg!=null?e.xg:e.pen?0.78:0.36),0)};},H=st('h'),A=st('a');
+    const pz=X.pz&&X.pz.length?X.pz:[[0,50]];let acc=0,w=0;pz.forEach((z,i)=>{const b=i+1<pz.length?pz[i+1][0]:Infinity,len=Math.max(0,Math.min(b,cc)-z[0]);acc+=z[1]*len;w+=len;});
+    const bs=w>0?acc/w:pz[0][1],rp=Math.min(1,cc/60),ph=Math.max(20,Math.min(80,Math.round(50+(bs-50+2.5*Math.sin(cc/47))*rp)));
+    const row=(l,a,b,fa,fb)=>{const t=a+b;return {l,h:fa,a:fb,hw:(t>0?a/t*100:50)+'%',aw:(t>0?b/t*100:50)+'%'};},fx=v=>v.toFixed(2).replace('.',',');
+    const pr=X.pr,ph2=pr?Math.round(pr[0]*100):0,pa2=pr?Math.round(pr[2]*100):0,pd2=pr?100-ph2-pa2:0;
+    return {rStats:[row('Posse de bola',ph,100-ph,ph+'%',(100-ph)+'%'),row('Gols esperados (xG)',H.xg,A.xg,fx(H.xg),fx(A.xg)),row('Chutes no gol',H.on,A.on,String(H.on),String(A.on)),row('Finalizações',H.n,A.n,String(H.n),String(A.n))],
+      rHasPr:!!pr,rPrH:ph2+'%',rPrD:pd2+'%',rPrA:pa2+'%',rPrHw:ph2+'%',rPrDw:pd2+'%',rPrAw:pa2+'%',rPrDl:X.ko?'Empate (pênaltis)':'Empate'};}
   matchView(r,X,c0,f0,sp){const L={clock:c0,focus:f0,speed:sp||1};
     const P=r.players,tm=id=>({name:P[id].name,color:PAL[P[id].color][1],crest:CR(P[id].color)}),T={h:tm(X.h),a:tm(X.a)},ev=X.ev||[],c=L.clock,shown=ev.filter(e=>e.t<=c),end=X.end||900,done=c>=end;
     const cnt=(k,x)=>shown.filter(e=>e.k===k&&e.s===x).length,shoot=shown.some(e=>e.k==='disp'),mm=t=>Math.floor(t/60)+"'";
-    const milagre=n=>POTN[n]>=4&&POTN[n]<6,BAG=' Que cara bagre, hein!';
-    const TAG={gol:['GOL',RED,WHITE],pen:['PÊNALTI',GOLD,BLACK],pdef:['DEFENDEU',BLACK,WHITE],def:['DEFESA','#2f6fe0',WHITE],fora:['PRA FORA','#E3E0DA',BLACK],trave:['TRAVE','#E3E0DA',BLACK],int:['INTERVALO','#E3E0DA',BLACK],fim:['FIM','#111',WHITE],disp:['PÊNALTIS',GOLD,BLACK],sgol:['CONVERTEU','#1f9d55',WHITE],sdef:['PERDEU','#111',WHITE],fimp:['FIM',BLACK,WHITE]};
-    const txt=e=>{const tn=e.s?T[e.s].name:'';switch(e.k){
-      case 'gol':return (milagre(e.n)?'Que milagre! É gol do '+e.n+'!'+(e.pen?' De pênalti.':''):e.pen?e.n+' bate o pênalti e marca para o time de '+tn+'!':'GOL! '+e.n+' balança a rede para o time de '+tn+'.')+(e.as?' Assistência de '+e.as+'.':'');
-      case 'pen':return 'Pênalti para o time de '+tn+'! '+e.n+' vai para a cobrança.';
-      case 'pdef':return e.gk+' defende o pênalti de '+e.n+'!'+BAG;
-      case 'def':return e.n+' finaliza e '+e.gk+' faz a defesa.';
-      case 'fora':return e.n+' chuta para fora.'+(milagre(e.n)||POTN[e.n]===5||e.t%3===0?BAG:'');
-      case 'trave':return e.n+' acerta a trave!';
-      case 'int':return 'Fim do primeiro tempo.';case 'fim':return 'Fim de jogo.';
-      case 'disp':return 'Empate! A vaga vai ser decidida nos pênaltis.';
-      case 'sgol':return e.n+' converte.';case 'sdef':return e.n+' perde! '+e.gk+' defende.'+BAG;case 'fimp':return 'Fim da disputa de pênaltis.';}return '';};
+    const BAG=' Que cara bagre, hein!',milagre=n=>POTN[n]>=4&&POTN[n]<6,POT1=n=>POTN[n]===0,dur=X.dur||(X.ko?1440:900),pr=X.pr,SV=this.statsView(X,shown,c);
+    const TAG={ini:['INÍCIO','#1f9d55',WHITE],gol:['GOL',RED,WHITE],pen:['PÊNALTI',GOLD,BLACK],pdef:['DEFENDEU',BLACK,WHITE],def:['DEFESA','#2f6fe0',WHITE],fora:['PRA FORA','#E3E0DA',BLACK],trave:['TRAVE','#E3E0DA',BLACK],esc:['ESCANTEIO','#E3E0DA',BLACK],falta:['FALTA','#E3E0DA',BLACK],imp:['IMPEDIMENTO','#E3E0DA',BLACK],cart:['AMARELO','#F2C94C',BLACK],var:['VAR',BLACK,WHITE],int:['INTERVALO','#E3E0DA',BLACK],fim:['FIM','#111',WHITE],disp:['PÊNALTIS',GOLD,BLACK],sgol:['CONVERTEU','#1f9d55',WHITE],sdef:['PERDEU','#111',WHITE],fimp:['FIM',BLACK,WHITE]};
+    const BAL=['Rodi','Lunardi','Ph Laba','Rafa'],COR=['Rey','Ph','Rigo','Perneta','Guarda','Schi','Pedrinho'],GUR=['Mari Dalpra','Letícia','Antônia','Gika','Juliana','Titi','Martina Steibel','Camila'];
+    const H8=(e,k)=>{let h=(Math.floor(e.t)*131+(k||0)*977)|0;const z=(e.n||'')+e.k+(e.s||'');for(let i=0;i<z.length;i++)h=(h*31+z.charCodeAt(i))|0;return Math.abs(h);},PK=(a,e,k)=>a[H8(e,k)%a.length],CH=(p,e,k)=>H8(e,k)%100<p;
+    const GOL=[n=>'GOOOL! '+n+' estufa a rede!',n=>'Bah, que pintura do '+n+'!',n=>'Ninguém segura o '+n+', tchê! É gol!',n=>'É gol! '+n+' manda pro fundo do barbante!',n=>'Barbaridade! '+n+' não perdoa!',n=>'Lá vai ele… e é GOL do '+n+'!',n=>n+' bate firme e é gol!'];
+    const GOLB=[n=>'Que milagre! É gol do '+n+'!',n=>'Gol do '+n+'?! Alguém belisca a gente!',n=>'Não é possível! '+n+' marcou!'];
+    const TPN={falta:[(n,g)=>'Cobrança de falta perfeita! '+n+' coloca na gaveta, sem chance pro '+g+'!',(n,g)=>n+' bate a falta por cima da barreira e é GOL!',(n,g)=>'Que falta! '+n+' acerta o ângulo e '+g+' só olha!'],
+      longe:[(n,g)=>'Bomba de fora da área! '+n+' soltou o pé e a bola morreu na rede!',(n,g)=>'Lá de longe! '+n+' arrisca e é golaço!',(n,g)=>n+' acerta um chutaço de fora da área, '+g+' nem viu a cor da bola!'],
+      bici:[(n,g)=>'BICICLETA! '+n+' faz um golaço de placa!',(n,g)=>'Não acredito! De bicicleta! '+n+' pintou um quadro!'],
+      voleio:[(n,g)=>'De voleio! '+n+' pega de primeira e é golaço!',(n,g)=>'Que voleio do '+n+'! A bola nem quicou!'],
+      cobertura:[(n,g)=>'Por cobertura! '+n+' vê '+g+' adiantado e encobre o goleiro!',(n,g)=>'Cavadinha! '+n+' deixa '+g+' na saudade!'],
+      drible:[(n,g)=>n+' dribla dois, deixa '+g+' no chão e empurra pro gol! Golaço!',(n,g)=>'Que jogada! '+n+' passa por todo mundo e marca!'],
+      cabeca:[(n,g)=>'De cabeça! '+n+' sobe mais que todo mundo e testa pro gol!',(n,g)=>'Cabeçada certeira do '+n+', sem chance pro '+g+'!']};
+    const TPS={falta:'Gol de falta!',longe:'Bomba de fora da área!',bici:'De bicicleta!',voleio:'De voleio!',cobertura:'Por cobertura!',drible:'Driblou até o goleiro!',cabeca:'De cabeça!'},TPL={falta:'GOL DE FALTA',longe:'GOLAÇO',bici:'GOLAÇO',voleio:'GOLAÇO',cobertura:'GOLAÇO',drible:'GOLAÇO',cabeca:'GOL'};
+    const PENG=[(n,tn)=>n+' bate o pênalti e marca para o time de '+tn+'!',n=>'Deslocou o goleiro! '+n+' converte o pênalti.'];
+    const DEF=[(n,g)=>g+' voa e busca no ângulo! '+n+' não acredita.',(n,g)=>'Paredão! '+g+' fecha o gol no chute do '+n+'.',(n,g)=>n+' finaliza e '+g+' faz a defesa.',(n,g)=>'Que defesa do '+g+'! '+n+' bateu bem.',(n,g)=>g+' espalma o chute do '+n+'.'];
+    const FORA=[n=>n+' chuta pra fora.',n=>'Isolou! A bola do '+n+' foi parar na Estrada do Mar.',n=>n+' mandou pra arquibancada.',n=>'Pra fora! '+n+' tentou de longe.',n=>n+' pegou mal na bola.'];
+    const TRAVE=[n=>'Na trave! '+n+' quase marca!',n=>'Uh! O travessão salva no chute do '+n+'!',n=>'Bah! '+n+' carimba a trave!'];
+    const PEN=[(n,tn)=>'Pênalti para o time de '+tn+'! '+n+' vai para a cobrança.',(n,tn)=>'O juiz aponta a marca da cal! Pênalti para o time de '+tn+'. '+n+' pega a bola.'];
+    const PDEF=[(n,g)=>g+' defende o pênalti de '+n+'!',(n,g)=>'PEGOU! '+g+' adivinha o canto e para '+n+'!'];
+    const ESC=[(n,tn)=>'Escanteio para o time de '+tn+'.',(n,tn)=>'A zaga afasta e é escanteio para o time de '+tn+'.',(n,tn)=>n+' cava o escanteio.'];
+    const FAL=[n=>'Falta em '+n+'! Bola parada perigosa.',n=>'Derrubaram o '+n+'. O juiz marca falta.',n=>n+' sofre a falta e pede cartão.'];
+    const IMP=[n=>n+' estava impedido. Bandeira levantada.',n=>'Impedimento! '+n+' saiu antes da hora.'];
+    const VAR=[n=>'GOL ANULADO! O VAR pega '+n+' impedido por um fio de cabelo.',n=>'Não vale! '+n+' até marcou, mas o VAR anulou.'];
+    const CART=[n=>'Cartão amarelo para '+n+'. Chegou atrasado.',n=>n+' leva o amarelo e reclama muito.',n=>'Amarelo para '+n+'. Entrada dura.'];
+    const TOR=['A arquibancada da Ventura vem abaixo!','A torcida enlouquece em Xangri-lá!','Que festa na beira do campo!'],INTER=['Chutou tão mal que parecia lateral do Inter.','Essa nem o Inter perderia… ah, não, perderia sim.'];
+    const NAR=new Map(),sc={h:0,a:0},pgl={},sv={},run={h:0,a:0},behind={h:false,a:false},vir={h:false,a:false},xgr={h:0,a:0},SHK=['gol','def','fora','trave'];let zeb=false;
+    shown.forEach(e=>{const x=e.s,y=x==='h'?'a':'h',tn=x?T[x].name:'',n=e.n;let t='';
+      if(x&&(SHK.includes(e.k)||e.k==='pdef')){xgr[x]+=e.xg!=null?e.xg:e.pen?0.78:0.36;}
+      switch(e.k){
+      case 'ini':{t='Bola rolando em Xangri-lá!';if(e.sh&&e.sa){t+=' O time de '+T.h.name+' vem no '+e.sh+' e o de '+T.a.name+' no '+e.sa+'.';if((e.sh==='Ofensivo'&&e.sa==='Defensivo')||(e.sh==='Defensivo'&&e.sa==='Ofensivo'))t+=' Quem vai furar o bloqueio?';}
+        if(pr){const f=pr[0]>=pr[2]?'h':'a',pf=f==='h'?pr[0]:pr[2];t+=pf>=0.5?' O time de '+T[f].name+' chega como favorito ('+Math.round(pf*100)+'%).':' No papel, jogo parelho.';}break;}
+      case 'gol':{pgl[n]=(pgl[n]||0)+1;sc[x]++;
+        if(n==='Krieger')t='Olelê, olalá, o Krieger vem aí e o buffet vai acabar!';
+        else if(BAL.includes(n))t='Ele fuma, ele cheira e gosta de baforar… oba oba, é gol do Balada! '+n+' marca!';
+        else if(COR.includes(n))t='É gol do '+n+' e, pelo visto, ele fez um coraçãozinho pra '+PK(GUR,e,3)+'!';
+        else if(n==='Toninho')t='É gol do gordinho! Certamente pagou o juiz pra isso acontecer.';
+        else if(e.pen)t=PK(PENG,e)(n,tn);
+        else if(e.tp&&TPN[e.tp])t=PK(TPN[e.tp],e)(n,e.gk)+(milagre(n)?' Logo ele?! Alguém belisca a gente!':'');
+        else if(milagre(n))t=PK(GOLB,e)(n);
+        else if(DEC[n]&&e.t>dur*0.66&&Math.abs(sc[x]-1-sc[y])<=1)t='Quando o jogo aperta, ele aparece! Gol do '+n+'!';else t=PK(GOL,e)(n);
+        if(e.tp&&TPS[e.tp]&&(n==='Krieger'||n==='Toninho'||BAL.includes(n)||COR.includes(n)))t+=' '+TPS[e.tp];
+        if(e.pen&&(n==='Krieger'||n==='Toninho'||BAL.includes(n)||COR.includes(n)))t+=' De pênalti.';
+        const ex=[];if(pgl[n]===3)ex.push('TRÊS! '+n+' leva a bola pra casa!');else if(pgl[n]===2)ex.push('É o segundo dele no jogo!');else if(pgl[n]>3)ex.push('Já são '+pgl[n]+' do '+n+'!');
+        if(sc[x]>sc[y]&&behind[x]&&!vir[x]){vir[x]=true;ex.push('VIRADA! O time de '+tn+' estava perdendo e agora está na frente!');}
+        else if(sc[x]===sc[y]&&e.t>dur*0.85)ex.push('No apagar das luzes, empata o jogo!');
+        else if(sc[x]===sc[y]+1&&e.t>dur*0.85)ex.push('Gol pra decidir campeonato!');
+        else if(sc[x]-sc[y]>=3)ex.push('Isso aqui já virou passeio.');
+        if(pr&&!zeb){const px=x==='h'?pr[0]:pr[2],py=x==='h'?pr[2]:pr[0];if(px+0.15<py&&sc[x]>sc[y]){zeb=true;ex.push('Ninguém apostava nisso! A zebra tá solta em Xangri-lá!');}}
+        if(e.as)ex.push('Assistência de '+e.as+'.');if(CH(30,e,5))ex.push(PK(TOR,e,6));if(ex.length)t+=' '+ex.join(' ');
+        run.h=0;run.a=0;behind.h=behind.h||sc.h<sc.a;behind.a=behind.a||sc.a<sc.h;break;}
+      case 'pen':t=PK(PEN,e)(n,tn);break;
+      case 'pdef':t=PK(PDEF,e)(n,e.gk)+(CH(50,e,2)?BAG:'');break;
+      case 'def':sv[e.gk]=(sv[e.gk]||0)+1;t=PK(DEF,e)(n,e.gk);if(sv[e.gk]===3||sv[e.gk]===5)t+=' '+e.gk+' tá fechando o gol hoje!';break;
+      case 'fora':t=PK(FORA,e)(n);if(POT1(n)&&CH(40,e,2))t+=' Até o '+n+' erra, gurizada.';else if((milagre(n)||POTN[n]===5)&&CH(60,e,2))t+=BAG;else if(CH(12,e,4))t+=' '+PK(INTER,e,7);break;
+      case 'trave':t=PK(TRAVE,e)(n);break;
+      case 'esc':t=PK(ESC,e)(n,tn);break;case 'falta':t=PK(FAL,e)(n);break;case 'imp':t=PK(IMP,e)(n);break;case 'var':t=PK(VAR,e)(n);break;case 'cart':t=PK(CART,e)(n);break;
+      case 'int':{t='Fim do primeiro tempo: '+sc.h+' a '+sc.a+'.';const d=xgr.h-xgr.a;t+=Math.abs(d)<0.4?' Pelo xG, jogo equilibrado.':' O time de '+T[d>0?'h':'a'].name+' criou mais.';break;}
+      case 'fim':{if(sc.h===sc.a){t=X.ko?'Fim do tempo normal! Tudo igual: '+sc.h+' a '+sc.a+'.':'Acabou! Tudo igual: '+sc.h+' a '+sc.a+'.';}
+        else{const w=sc.h>sc.a?'h':'a',l=w==='h'?'a':'h',st=SV.rStats;const pw=parseInt(st[0][w]);t='Acabou! Vitória do time de '+T[w].name+' por '+sc[w]+' a '+sc[l]+'.';t+=pw>=55?(sc[w]-sc[l]>=3?' Com autoridade: ':' Dominou o jogo: ')+st[0][w]+' de posse e '+st[3][w]+' finalizações.':pw<=45?' Venceu mesmo com só '+st[0][w]+' de posse. Eficiência pura!':' '+st[3][w]+' finalizações contra '+st[3][l]+'.';}break;}
+      case 'disp':t='Empate! A vaga vai ser decidida nos pênaltis.';break;
+      case 'sgol':t=CH(50,e,1)?n+' converte.':n+' bate no canto e marca.';break;
+      case 'sdef':t=n+' perde! '+e.gk+' defende.'+BAG;break;case 'fimp':t='Fim da disputa de pênaltis.';break;}
+      if(x&&SHK.includes(e.k)&&e.k!=='gol'){run[x]++;run[y]=0;if(run[x]===3)t+=' É pressão total, uma atrás da outra!';}
+      NAR.set(e,t);});
+    const txt=e=>NAR.get(e)||'';
     const f=L.focus,hy=t=>25+((t*37)%50);let bx=50+22*Math.sin(c/40),by=50+22*Math.cos(c/29);
     if(f&&f.s){const g=f.k==='gol'||f.k==='sgol',pk=f.k==='pen'||f.pen||f.k==='sgol'||f.k==='sdef';bx=f.s==='h'?(g?97:pk?86:88):(g?3:pk?14:12);by=g||pk?50:f.k==='fora'?(f.t%2?8:92):hy(f.t);}
     const banner=f&&f.k==='gol';
     const rowsOf=id=>{const p=P[id],out=sqArr(p).filter(n=>!isGK(n)),ro=n=>(p.role&&p.role[n])||best(n);return ['def','mid','att'].map(x=>out.filter(n=>ro(n)===x)).filter(x=>x.length);};
     const dots=(id,side)=>{const R=rowsOf(id),col=PAL[P[id].color][1],o=[];R.forEach((row,i)=>row.forEach((n,j)=>{const x=15+i*(27/Math.max(1,R.length-1));o.push({n,x:(side==='h'?x:100-x)+'%',y:((j+1)/(row.length+1)*100)+'%',c:col});}));
       o.push({n:sqArr(P[id]).find(isGK)||'',x:side==='h'?'5%':'95%',y:'50%',c:'#F2C94C'});return o;};
-    return {repOn:true,rHn:T.h.name,rAn:T.a.name,rHc:T.h.color,rHcr:T.h.crest,rAcr:T.a.crest,rAc:T.a.color,rH:String(cnt('gol','h')),rA:String(cnt('gol','a')),
+    return {...SV,repOn:true,rHn:T.h.name,rAn:T.a.name,rHc:T.h.color,rHcr:T.h.crest,rAcr:T.a.crest,rAc:T.a.color,rH:String(cnt('gol','h')),rA:String(cnt('gol','a')),
       rPens:shoot,rPenTxt:'Pênaltis '+cnt('sgol','h')+' – '+cnt('sgol','a'),
       rClock:done?'Encerrado':shoot?'Pênaltis':String(Math.floor(c/60)).padStart(2,'0')+':'+String(Math.floor(c%60)).padStart(2,'0'),
       rBallX:bx+'%',rBallY:by+'%',rDots:[...dots(X.h,'h'),...dots(X.a,'a')],
       rBanner:!!banner,rBannerTxt:banner?f.n:'',rBannerTeam:banner?'Time de '+T[f.s].name:'',rBannerColor:banner?T[f.s].color:RED,
-      rFeed:[...shown].reverse().map(e=>({min:['disp','sgol','sdef','fimp'].includes(e.k)?'':mm(e.t),tag:TAG[e.k][0],tb:TAG[e.k][1],tf:TAG[e.k][2],txt:txt(e)})),
+      rFeed:[...shown].reverse().map(e=>({min:['disp','sgol','sdef','fimp'].includes(e.k)?'':mm(e.t),tag:e.k==='gol'&&e.tp&&TPL[e.tp]?TPL[e.tp]:TAG[e.k][0],tb:TAG[e.k][1],tf:TAG[e.k][2],txt:txt(e)})),
       rRunning:!done,rSpeed:L.speed===1?'Acelerar 3×':'Velocidade normal',
       rSpeedFn:()=>this.setState(s=>({rep:{...s.rep,speed:s.rep.speed===1?3:1}})),
       rSkip:()=>{clearInterval(this._rt);this.setState(s=>({rep:{...s.rep,clock:end,focus:null}}));},
