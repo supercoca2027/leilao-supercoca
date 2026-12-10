@@ -320,8 +320,8 @@ button:disabled{cursor:default}
           </sc-if>
         </div>
         <sc-if value="{{ rPens }}" hint-placeholder-val="{{ false }}"><div style="text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:20px;color:#F2C94C;text-transform:uppercase">{{ rPenTxt }}</div></sc-if>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start">
-        <div style="position:relative;flex:2 1 380px;min-width:0;aspect-ratio:5/3;border-radius:6px;border:3px solid rgba(255,255,255,0.75);overflow:hidden;background:repeating-linear-gradient(90deg,#2F8A4E 0 10%,#2A7C46 10% 20%)">
+        <div style="display:flex;gap:clamp(6px,2vw,12px);align-items:stretch">
+        <div style="position:relative;flex:1 1 0;min-width:0;aspect-ratio:5/3;border-radius:6px;border:3px solid rgba(255,255,255,0.75);overflow:hidden;background:repeating-linear-gradient(90deg,#2F8A4E 0 10%,#2A7C46 10% 20%)">
           <div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,0.45)"></div>
           <div style="position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,0.45);border-radius:50%"></div>
           <div style="position:absolute;left:0;top:22%;width:17%;height:56%;border:2px solid rgba(255,255,255,0.6);border-left:none;border-radius:0 40% 40% 0"></div>
@@ -345,12 +345,12 @@ button:disabled{cursor:default}
             </div>
           </sc-if>
         </div>
-        <div style="flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:12px;padding:12px;background:#1A1A1A">
-          <span style="font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:0.12em;text-transform:uppercase;color:#F2C94C;text-align:center">Estatísticas</span>
+        <div style="flex:0 0 clamp(92px,27vw,220px);min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:clamp(6px,1.6vw,12px);background:#1A1A1A;border-radius:4px">
+          <span style="font-family:'Barlow Condensed';font-weight:700;font-size:clamp(11px,2.8vw,15px);letter-spacing:0.1em;text-transform:uppercase;color:#F2C94C;text-align:center">Estatísticas</span>
           <sc-for list="{{ rStats }}" as="s" hint-placeholder-count="4">
-            <div style="display:flex;flex-direction:column;gap:4px">
-              <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:baseline"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:19px">{{ s.h }}</span><span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.8)">{{ s.l }}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:19px;text-align:right">{{ s.a }}</span></div>
-              <div style="display:flex;gap:2px;height:6px"><span style="width:{{ s.hw }};background:{{ rHc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35);border-radius:2px 0 0 2px"></span><span style="width:{{ s.aw }};background:{{ rAc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35);border-radius:0 2px 2px 0"></span></div>
+            <div style="display:flex;flex-direction:column;gap:1px">
+              <span style="font-size:clamp(9px,2.3vw,12px);font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:rgba(255,255,255,0.8);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.l }}</span>
+              <div style="display:flex;align-items:center;gap:4px"><span style="min-width:2.1em;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(12px,3.2vw,18px)">{{ s.h }}</span><div style="flex:1;display:flex;gap:1px;height:4px"><span style="width:{{ s.hw }};background:{{ rHc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35)"></span><span style="width:{{ s.aw }};background:{{ rAc }};box-shadow:inset 0 0 0 1px rgba(255,255,255,0.35)"></span></div><span style="min-width:2.1em;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(12px,3.2vw,18px);text-align:right">{{ s.a }}</span></div>
             </div>
           </sc-for>
         </div>
@@ -662,7 +662,7 @@ class Component extends DCLogic {
     const bs=w>0?acc/w:pz[0][1],rp=Math.min(1,cc/60),ph=Math.max(20,Math.min(80,Math.round(50+(bs-50+2.5*Math.sin(cc/47))*rp)));
     const row=(l,a,b,fa,fb)=>{const t=a+b;return {l,h:fa,a:fb,hw:(t>0?a/t*100:50)+'%',aw:(t>0?b/t*100:50)+'%'};},fx=v=>v.toFixed(2).replace('.',',');
     const pr=X.pr,ph2=pr?Math.round(pr[0]*100):0,pa2=pr?Math.round(pr[2]*100):0,pd2=pr?100-ph2-pa2:0;
-    return {rStats:[row('Posse de bola',ph,100-ph,ph+'%',(100-ph)+'%'),row('Gols esperados (xG)',H.xg,A.xg,fx(H.xg),fx(A.xg)),row('Chutes no gol',H.on,A.on,String(H.on),String(A.on)),row('Finalizações',H.n,A.n,String(H.n),String(A.n))],
+    return {rStats:[row('Posse',ph,100-ph,ph+'%',(100-ph)+'%'),row('xG',H.xg,A.xg,fx(H.xg),fx(A.xg)),row('Chutes no gol',H.on,A.on,String(H.on),String(A.on)),row('Finalizações',H.n,A.n,String(H.n),String(A.n))],
       rHasPr:!!pr,rPrH:ph2+'%',rPrD:pd2+'%',rPrA:pa2+'%',rPrHw:ph2+'%',rPrDw:pd2+'%',rPrAw:pa2+'%',rPrDl:X.ko?'Empate (pênaltis)':'Empate'};}
   matchView(r,X,c0,f0,sp){const L={clock:c0,focus:f0,speed:sp||1};
     const P=r.players,tm=id=>({name:P[id].name,color:PAL[P[id].color][1],crest:CR(P[id].color)}),T={h:tm(X.h),a:tm(X.a)},ev=X.ev||[],c=L.clock,shown=ev.filter(e=>e.t<=c),end=X.end||900,done=c>=end;
