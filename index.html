@@ -94,6 +94,7 @@ button:disabled{cursor:default}
               <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
                 <span style="align-self:flex-start;padding:3px 9px;border-radius:2px;background:#F2C94C;color:#111;font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:0.08em;text-transform:uppercase">{{ lotTag }}</span>
                 <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,11vw,64px);line-height:0.9;text-transform:uppercase">{{ lotName }}</span>
+                <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:rgba(255,255,255,0.88)"><span style="width:28px;height:28px;flex-shrink:0;display:{{ lotTeamDisp }};background-image:url({{ lotTeamCrest }});background-size:contain;background-repeat:no-repeat;background-position:center"></span>{{ lotTeam }}</span>
               </div>
               <span style="width:76px;height:76px;border-radius:50%;border:5px solid {{ timerC }};display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1">{{ timerTxt }}</span><span style="font-size:10px;font-weight:600;color:rgba(255,255,255,0.7)">segundos</span></span>
             </div>
@@ -475,8 +476,11 @@ const FB={apiKey:"AIzaSyBC7HoTnJb7hFFHY37JIDNfKp7y1P3zyhs",authDomain:"supercoca
 const RED='#C8102E',GOLD='#C9A227',BLACK='#111111',WHITE='#FFFFFF';
 Object.assign(ATR,{'Iepsen':[84,92,91],'Tonetto':[91,90,81],'Joca':[88,88,80],'Bezinho':[89,89,80],'Gabi Costa':[85,85,80],'Jehad':[70,72,78],'Cauã Kives':[67,63,75],'Lukaku':[76,70,79],'Toledo':[85,79,87],'Machaus':[77,85,80],'Lucas Juix':[75,84,86],'Gabo':[70,68,71],'Enzo Caloy':[70,70,70],'Loli Fontanive':[77,72,70],'Marco':[80,75,79],'Sander':[60,65,72]});
 Object.assign(OVR,{'Fred TC':84,'Davi Copstein':85});
-const PAL=[['Independiente del Verde','#1E6B3A'],['Rosario Cempal','#1D3C8F'],['Organizados FC','#B3121B'],['Varzeados','#2449D8'],['Ônibus da Vitória','#2A1F6B'],['Ozempic FC','#1B3A7A'],['DM Tour FC','#C8102E'],['Só no Pelo FC','#1E4FA0'],['Chopeiros','#F2C94C'],['Trem Derrota','#2E9B3A']];
-const CR=i=>(location.pathname.endsWith('.dc.html')?'escudos/':'')+(i+1)+'.png';
+const PAL0=[['Independiente del Verde','#1E6B3A'],['Rosario Cempal','#1D3C8F'],['Organizados FC','#B3121B'],['Varzeados','#2449D8'],['Ônibus da Vitória','#2A1F6B'],['Ozempic FC','#1B3A7A'],['DM Tour FC','#C8102E'],['Só no Pelo FC','#1E4FA0'],['Chopeiros','#F2C94C'],['Trem Derrota','#2E9B3A']];
+const PAL=[['Amigos do Vorcaro','#161616','time1.png'],['Los Epsteins','#FFFFFF','time2.jpg'],['Praticantes da Foda','#2f6fe0','time3.png'],['Atlético Bagual','#1f9d55','time4.jpg'],['Equipe Evita Mixtério','#D6121F','time5.jpg'],['Caçadores de Loiras','#F2C94C','time6.jpg'],['Laranja Mecânica','#F07A1A','time7.jpg'],...PAL0.map((c,i)=>[c[0],c[1],(i+1)+'.png'])];
+const REAL={'Amigos do Vorcaro':['Holz','Trindade','Rey','Lunardi','Meirinho','Krupp','Sucassas'],'Los Epsteins':['Ph','Fred Tyska','Ph Laba','Rigo','Terra','Schi','Vini Petter'],'Praticantes da Foda':['Rabiot','Murilo','Guiga','Dudu Luzes','Pedrinho','Fimous','Cacique'],'Atlético Bagual':['Martin','Bebeto','Jonas','Jorge','Pitt','Meira','Jordan'],'Equipe Evita Mixtério':['Rodi','Toninho','Levin','Enrico Fuentes','Luís','Perneta','Igna'],'Caçadores de Loiras':['Pepê','Conceição','Guarda','Bruno','Cebola','Rafa','Kopper'],'Laranja Mecânica':['André','Borba','Pi Guerra','Lubi','Krieger','Enrico','Igor']};
+const REALOF=Object.fromEntries(Object.entries(REAL).flatMap(([t,ps])=>ps.map(n=>[n,PAL.findIndex(c=>c[0]===t)])));
+const CR=i=>(location.pathname.endsWith('.dc.html')?'escudos/':'')+((PAL[i]&&PAL[i][2])||(i+1)+'.png');
 const GKS=['Igna','Kopper','Vini Petter','Igor','Jordan','Sucassas','Cacique','Fred TC','Davi Copstein'];
 const POOL=[...Object.keys(ATR),...GKS];
 const isGK=n=>GKS.includes(n);
@@ -763,7 +767,7 @@ class Component extends DCLogic {
     V.lobbyPlayers=ids.map(id=>({...tm(id),tag:id===r.host?'Anfitrião':P[id].bot?'Bot':'',me:id===me?'(você)':''}));
     V.lobbyCount=N+' de 8';V.crests=PAL.map((c,i)=>{const by=ids.find(id=>P[id].color===i),on=by===me,tk=!!by&&!on;return {img:CR(i),name:c[0],bd:on?'#C8102E':'#E3E0DA',bw:on?'3px':'1px',op:tk?'0.3':'1',dis:tk,sub:tk?P[by].name:on?'Seu escudo':'',go:()=>this.pickCrest(i)};});const cs=N>=2;V.cantStart=!cs;V.startBg=cs?RED:'#E3E0DA';V.startFg=cs?WHITE:'#8A867E';V.startLbl=cs?'Começar leilão':'Precisa de 2 técnicos';V.startAuction=()=>this.startAuction();
     if(r.phase==='leilao'&&r.lot){const L=r.lot,rem=Math.max(0,L.ends-S.t),n=L.n,gk=isGK(n);
-      V.lotName=n;V.lotTag=gk?'Goleiro':'Melhor posição: '+{att:'Atacante',mid:'Meio-campo',def:'Defensor'}[best(n)];if(L.sold)V.lotTag='Vendido para '+(P[L.by]?P[L.by].name:'')+' por '+L.bid;
+      V.lotName=n;{const ti=REALOF[n];V.lotTeam=ti>=0?PAL[ti][0]:'Sem time';V.lotTeamCrest=ti>=0?CR(ti):'';V.lotTeamDisp=ti>=0?'inline-block':'none';}V.lotTag=gk?'Goleiro':'Melhor posição: '+{att:'Atacante',mid:'Meio-campo',def:'Defensor'}[best(n)];if(L.sold)V.lotTag='Vendido para '+(P[L.by]?P[L.by].name:'')+' por '+L.bid;
       V.lotRatings=gk?[{l:'GOL',v:String(OVR[n]||80)}]:[['ATA',0],['MEIO',1],['DEF',2]].map(([l,i])=>({l,v:String(ATR[n][i])}));
       V.timerW=Math.min(100,rem/(L.sold?12000:BID_T)*100)+'%';V.timerC=rem<3000?RED:'#F2C94C';V.timerTxt=Math.ceil(rem/1000)+'s';
       V.hasBid=!!L.by&&!!P[L.by];V.noBid=!V.hasBid;V.bidVal=String(L.bid);V.bidBy=V.hasBid?P[L.by].name:'';V.bidColor=V.hasBid?PAL[P[L.by].color][1]:'transparent';
